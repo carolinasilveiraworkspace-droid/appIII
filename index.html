@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de avaliação de políticas públicas</title>
+<meta name="description" content="Conceitos, tipos, métodos e boas práticas de avaliação de políticas públicas, com foco em avaliações equitativas e análise interseccional. APP III, EACH-USP.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#C62E66}a:hover{color:#0E1117}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.ch{padding:88px 0 24px 0;border-top:1px solid #D5DAE0}
+.num{margin:0;font-size:14px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#C62E66}
+.h2{margin:8px 0 20px 0;font-size:40px;font-weight:600;line-height:1.12;letter-spacing:-0.5px;text-wrap:balance}
+.h3{margin:40px 0 12px 0;font-size:24px;font-weight:600;line-height:1.25}
+.p{margin:0 0 16px 0;font-size:17px;line-height:1.7;color:#1E252D;max-width:780px;text-wrap:pretty}
+.box{background:#FFFFFF;border:1px solid #D5DAE0;border-top:6px solid #C9D0D8;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.box p,.box li{margin:0;font-size:15.5px;line-height:1.6;color:#1E252D}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.lab{margin:0;font-size:12px!important;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#5A6672!important}
+.t{margin:0;font-size:19px!important;font-weight:600;line-height:1.3!important;color:#0E1117!important}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px;margin:12px 0 24px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:12px 0 24px 0}
+.tw{overflow-x:auto;background:#FFFFFF;border:1px solid #D5DAE0;margin:12px 0 24px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th{text-align:left;padding:12px 14px;border-bottom:2px solid #0E1117;color:#5A6672;font-weight:600;vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid #DEE2E7;vertical-align:top;color:#1E252D}
+.ref{margin:0;font-size:14.5px;line-height:1.55;color:#1E252D;padding-left:24px;text-indent:-24px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fi{animation:fi .4s ease both}
+.box{transition:transform .2s ease,box-shadow .2s ease}.box:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,17,23,.08)}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 16px;min-height:44px;border:1px solid #0E1117;font-size:15px;font-weight:600;transition:background .2s ease,color .2s ease}
+.chip:focus-visible,.ck input:focus-visible{outline:2px solid #3A95AD;outline-offset:2px}
+.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15.5px;line-height:1.55;padding:6px 0}
+.ck input{width:20px;height:20px;margin:2px 0 0 0;accent-color:#C62E66;flex:none;cursor:pointer}
+.bar{height:10px;background:#E4E8EC;overflow:hidden}.bar>div{height:100%;background:#E8457D;transition:width .45s ease}
+.flw{display:inline-block;animation:flt 7s ease-in-out infinite;will-change:transform}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:640px){
+.wrap{padding-left:20px!important;padding-right:20px!important}
+.wrap.ch{padding:56px 20px 16px 20px}
+.tab>section.ch:first-child{padding-top:36px}
+.h2{font-size:30px;margin-bottom:16px}
+.h3{font-size:21px;margin-top:32px}
+.p{font-size:16.5px}
+.hero-t{font-size:40px!important;letter-spacing:-1px!important}
+.flw{white-space:normal!important}
+.herow{padding-top:48px!important;padding-bottom:48px!important;gap:32px!important}
+.brand{font-size:14.5px!important;white-space:normal!important;text-align:left;line-height:1.3!important}
+.tw table{min-width:600px}
+.box{padding:18px}
+html body .bubble{top:auto;bottom:20px;left:16px}
+html body .back{right:16px;bottom:20px;padding:10px 14px;font-size:14px}
+#cap13>.wrap{padding-top:56px!important;padding-bottom:56px!important}
+html body .fm{top:auto;bottom:16px;max-height:calc(100vh - 140px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tab>section.ch:first-child{border-top:0;padding-top:56px}
+.tabbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;flex:1 1 auto;min-width:0}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar .tb{min-height:36px;padding:8px 15px;margin:6px 0 8px 0;border-radius:999px;border-bottom:0;transition:background .25s ease,color .2s ease}
+.arr{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:36px;height:36px;margin-bottom:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s ease,opacity .2s ease}
+.arr[disabled]{opacity:.25;cursor:default}
+.hd-lt .arr:not([disabled]):hover{background:rgba(14,17,23,.07)}
+.hd-dk .arr:not([disabled]):hover{background:rgba(255,255,255,.1)}
+.arr:focus-visible{outline:2px solid #3A95AD;outline-offset:2px}
+.tb{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:12px 14px;min-height:44px;font-size:14.5px;font-weight:500;border-bottom:3px solid transparent;transition:color .2s ease,border-color .2s ease}
+.hd-dk .tb:hover{color:#FFFFFF!important}
+.hd-lt .tb:hover{color:#0E1117!important}
+.tb:focus-visible,.card:focus-visible,.pn:focus-visible{outline:2px solid #3A95AD;outline-offset:-2px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D5DAE0;border-top:6px solid #C9D0D8;padding:22px 24px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,17,23,.08)}
+.pn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:18px 22px;min-height:44px;background:#FFFFFF;border:1px solid #D5DAE0;transition:border-color .2s ease}
+.pn:hover{border-color:#0E1117}
+[id]{scroll-margin-top:130px}
+.wrap.ch{padding-left:32px;padding-right:32px}
+@media (min-width:1100px){.comfm .wrap{padding-left:max(32px, calc(288px - (100vw - 1120px) / 2))}}
+@keyframes bubIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.lk{all:unset;box-sizing:border-box;cursor:pointer;font-size:14px;font-weight:500;color:#C62E66;padding:2px 0 6px 32px;min-height:28px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lk:hover{color:#0E1117}
+.back{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;right:20px;bottom:20px;z-index:20;padding:12px 18px;min-height:44px;background:#0E1117;color:#FFFFFF;font-size:15px;font-weight:600;box-shadow:0 8px 22px rgba(14,17,23,.3);animation:bubIn .3s ease both}
+.back:hover{background:#C62E66}
+.fm{position:fixed;left:20px;top:124px;z-index:20;width:240px;max-height:calc(100vh - 148px);overflow-y:auto;border-radius:18px;padding:16px 10px 10px 12px;box-sizing:border-box;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);animation:fmIn .38s cubic-bezier(.2,.8,.2,1) both;scrollbar-width:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.fm::-webkit-scrollbar{display:none}
+.fm.lt{background:rgba(255,255,255,.84);border:1px solid rgba(14,17,23,.07);box-shadow:0 1px 2px rgba(14,17,23,.05),0 28px 56px -24px rgba(14,17,23,.3);color:#0E1117}
+.fm.dk{background:rgba(26,31,40,.8);border:1px solid rgba(255,255,255,.08);box-shadow:0 28px 56px -20px rgba(0,0,0,.65);color:#EDEFF2}
+@keyframes fmIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.rail{position:relative;display:flex;flex-direction:column;gap:1px}
+.rail::before{content:'';position:absolute;left:10px;top:17px;bottom:17px;width:1px;background:currentColor;opacity:.13}
+.fmi{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;padding:7px 10px 7px 6px;min-height:34px;border-radius:10px;font-size:13.5px;line-height:1.3;letter-spacing:.1px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.fm.lt .fmi:hover{background:rgba(14,17,23,.045)}
+.fm.dk .fmi:hover{background:rgba(255,255,255,.06)}
+.fmi:hover{transform:translateX(2px)}
+.fmi .dt{flex:none;width:9px;height:9px;border-radius:50%;transition:background .25s ease,box-shadow .25s ease}
+.ico{all:unset;box-sizing:border-box;cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+.fm.lt .ico:hover{background:rgba(14,17,23,.06)}
+.fm.dk .ico:hover{background:rgba(255,255,255,.09)}
+.bubble{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:22px;top:132px;z-index:20;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:bubIn .4s cubic-bezier(.3,1.4,.6,1) both;transition:transform .2s ease,box-shadow .2s ease}
+.bubble.lt{background:rgba(255,255,255,.92);border:1px solid rgba(14,17,23,.08);box-shadow:0 16px 32px -12px rgba(14,17,23,.38)}
+.bubble.dk{background:rgba(26,31,40,.88);border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 32px -12px rgba(0,0,0,.7)}
+.bubble{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.bubble:hover{transform:scale(1.06)}
+.bubble.drag{cursor:grabbing;transform:scale(1.1);transition:none;animation:none}
+.fmi:focus-visible,.ico:focus-visible,.bubble:focus-visible,.lk:focus-visible{outline:2px solid #3A95AD;outline-offset:2px}
+.zc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-height:44px;border:1px solid #2A313D;background:#12161D;transition:border-color .2s ease,background .2s ease}
+.zc:hover{border-color:#5A6672}
+.zc:focus-visible,.zo:focus-visible{outline:2px solid #3A95AD;outline-offset:2px}
+.zo{all:unset;box-sizing:border-box;cursor:pointer;padding:5px 10px;min-height:32px;font-size:13px;border:1px solid #3A434D;color:#C7CDD4;transition:all .2s ease}
+.cell{padding:7px 10px;font-size:13px;line-height:1.35;color:#EDEFF2;background:#1E252D;border-left:3px solid #E8457D;animation:fi .3s ease both}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'IBM Plex Sans', Arial, sans-serif; color: #0E1117; background: #F4F5F7; font-variant-numeric: tabular-nums">
+
+<header class="{{hd.cls}}" style="{{hd.st}}">
+<div class="wrap" style="display: flex; align-items: center; gap: 12px 28px; padding-top: 12px">
+<button class="tb brand" onClick="{{goInicio}}" style="color: {{hd.brand}}; font-weight: 600; font-size: 16px; padding-left: 0; display: flex; align-items: center; gap: 10px; border-bottom-color: transparent"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true" style="flex: none"><circle cx="4.5" cy="4.5" r="4.5" fill="#80C9A0"></circle><rect x="9" y="0" width="9" height="9" fill="#E8457D"></rect><rect x="0" y="9" width="9" height="9" fill="#3A95AD"></rect><circle cx="13.5" cy="13.5" r="4.5" fill="{{hd.brand}}"></circle><rect x="18" y="9" width="9" height="9" fill="#E8457D"></rect><rect x="9" y="18" width="9" height="9" fill="#80C9A0"></rect><circle cx="22.5" cy="22.5" r="4.5" fill="#3A95AD"></circle></svg>Manual de avaliação de políticas públicas</button>
+</div>
+<nav class="wrap" aria-label="Seções do manual" style="display: flex; align-items: center; gap: 4px" onMouseEnter="{{tb.medir}}">
+<button class="arr" onClick="{{tb.esq}}" disabled="{{tb.semEsq}}" aria-label="Ver seções anteriores" style="color: {{hd.brand}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="tabbar" id="tabbar" role="tablist" onScroll="{{tb.medir}}">
+<sc-for list="{{abas}}" as="a" hint-placeholder-count="12"><button class="tb" role="tab" aria-selected="{{a.on}}" onClick="{{a.go}}" style="{{a.st}}">{{a.nome}}<sc-if value="{{a.vis}}" hint-placeholder-val="{{ false }}"><span aria-label="(visitada)" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #80C9A0; margin-left: 7px; vertical-align: middle"></span></sc-if></button></sc-for>
+</div>
+<button class="arr" onClick="{{tb.dir}}" disabled="{{tb.semDir}}" aria-label="Ver próximas seções" style="color: {{hd.brand}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</nav>
+</header>
+
+<sc-if value="{{fm.aberto}}" hint-placeholder-val="{{ true }}">
+<nav class="{{fm.cls}}" aria-label="Menu de seções" style="{{fm.pst}}">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 0 0 12px 8px">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 10.5px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #E8457D">Neste manual</span>
+<span style="font-size: 12.5px; color: {{fm.muted}}">{{fm.nVis}} de {{fm.total}} seções lidas</span>
+</div>
+<button class="ico" onClick="{{fm.fechar}}" aria-label="Recolher menu" title="Recolher"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="rail">
+<sc-for list="{{abas}}" as="a" hint-placeholder-count="12"><button class="fmi" onClick="{{a.go}}" aria-current="{{a.on}}" style="{{a.fst}}"><span class="dt" style="{{a.dot}}"></span>{{a.nome}}</button></sc-for>
+</div>
+<div style="height: 1px; background: currentColor; opacity: .1; margin: 10px 8px 6px 8px"></div>
+<button class="fmi" onClick="{{fm.roteiro}}" style="gap: 10px; padding-left: 4px">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="2.5"></circle><circle cx="12" cy="12" r="9.5" fill="none" stroke="#80C9A0" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{fm.dash}}" transform="rotate(-90 12 12)" style="transition: stroke-dasharray .5s ease"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 600">Roteiro da avaliação</span><span style="font-size: 12px; color: {{fm.muted}}">{{rPct}}% concluído</span></span>
+</button>
+</nav>
+</sc-if>
+<sc-if value="{{fm.fechado}}" hint-placeholder-val="{{ false }}">
+<button class="{{fm.bcls}}" onClick="{{fm.abrir}}" onPointerDown="{{fm.pegar}}" onKeyDown="{{fm.tecla}}" style="{{fm.bst}}" aria-label="Abrir menu de seções. Arraste ou use as setas do teclado para mover" title="Clique para abrir · arraste para mover">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="28" cy="28" r="25" fill="none" stroke="#E8457D" stroke-opacity=".18" stroke-width="2"></circle><circle cx="28" cy="28" r="25" fill="none" stroke="#E8457D" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="{{fm.dashVis}}" transform="rotate(-90 28 28)"></circle></svg>
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h8" stroke="{{fm.icone}}" stroke-width="1.7" stroke-linecap="round"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{volta.tem}}" hint-placeholder-val="{{ false }}">
+<button class="back" onClick="{{volta.ir}}">← Voltar ao roteiro</button>
+</sc-if>
+
+<main class="{{fm.mainCls}}" style="transition: padding-left .3s ease">
+<sc-if value="{{v.inicio}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="topo" style="background: #0E1117; color: #EDEFF2; overflow: hidden">
+<div class="wrap herow" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #E8457D">ACH3546 · Análise de Políticas Públicas III · EACH-USP</p>
+<h1 class="hero-t" style="margin: 0; font-size: 58px; font-weight: 700; line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance">Manual de <span class="flw">avaliação</span> de <span class="flw" style="animation-delay: -3.5s; white-space: nowrap">políticas públicas</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #AEB6BF; max-width: 640px">Conceitos, tipos, métodos e boas práticas para desenhar uma avaliação, com uma seção dedicada a avaliações mais equitativas, a partir de um olhar interseccional e histórico.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #80C9A0; max-width: 640px">Projeto gerado a partir dos resultados do trabalho final da disciplina de APP III, considerando a recomendação final do grupo, que defende avaliações equitativas com base na análise interseccional.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9AA3AE; max-width: 640px">Construído com base na bibliografia da disciplina. Cada conceito traz a referência do texto de onde vem, para quem quiser se aprofundar.</p>
+</div>
+<div aria-hidden="true" style="flex: 1 1 280px; display: grid; grid-template-columns: repeat(3, 88px); grid-template-rows: repeat(3, 88px); justify-content: center">
+<div style="background: #80C9A0; border-radius: 50%; animation: fl 6s ease-in-out infinite"></div><div style="background: #E8457D"></div><div></div>
+<div style="background: #3A95AD"></div><div style="background: #EDEFF2; border-radius: 50%; animation: fl 5s ease-in-out 1s infinite"></div><div style="background: #E8457D"></div>
+<div></div><div style="background: #80C9A0"></div><div style="background: #3A95AD; border-radius: 50%; animation: fl 7s ease-in-out .5s infinite"></div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom: 36px">
+<div style="border-top: 1px solid #2A313D; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; line-height: 1.5; color: #9AA3AE">
+<p style="margin: 0"><b style="color: #EDEFF2; font-weight: 600">Grupo:</b> Carolina Cristina Mesquita · Carolina Santos Silveira · Fernando Monteiro · Jhonatas Figueiredo de Souza · Vitória da Silva Santos</p>
+<p style="margin: 0">Profa. Renata M. Bichir · dezembro de 2026</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 64px 0 72px 0; background: #FFFFFF">
+<div class="wrap">
+<p class="num">Como usar este manual</p>
+<h2 class="h2">Escolha uma seção</h2>
+<p class="p">As abas seguem a ordem em que uma avaliação costuma ser pensada: o que se quer saber e de que tipo de avaliação se trata, os critérios, o modelo lógico e os indicadores, os métodos e, por fim, o contexto e o uso dos resultados. A aba "Equidade" reúne as orientações para avaliações mais equitativas, e o "Roteiro" resume tudo em perguntas. O menu no topo fica sempre visível, então dá para trocar de seção a qualquer momento.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 520px; margin-top: 20px"><p style="margin: 0; font-size: 14.5px; color: #3A434D">Você já abriu <b>{{vis.n}}</b> de {{vis.total}} seções</p><div class="bar" role="progressbar" aria-label="Seções visitadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{vis.pct}}"><div style="width: {{vis.pct}}%"></div></div></div>
+<div class="g3" style="margin-top: 28px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="11"><button class="card" onClick="{{c.go}}" style="{{c.st}}"><span style="font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">{{c.nome}}</span><span style="font-size: 15px; line-height: 1.55; color: #3A434D">{{c.desc}}</span><span style="font-size: 14px; font-weight: 600; color: #C62E66">Abrir seção →</span></button></sc-for>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.fundamentos}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap1" class="wrap ch">
+<h2 class="h2">O que é avaliar</h2>
+<p class="p">Avaliar é atribuir valor a alguma coisa. Mokate (2002) parte dessa origem da palavra para lembrar que avaliar uma política não é só verificar se o plano foi cumprido: é julgar, de forma sistemática, o mérito e o valor do que foi feito, com o objetivo prático de orientar decisões futuras. Uma política pode cumprir todas as metas e, ainda assim, não gerar o valor que a sociedade esperava dela.</p>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Definição</p><p class="t">Avaliação</p><p>Análise sistemática e rigorosa da gestão, dos produtos e dos resultados de uma intervenção, para julgar seu mérito e apoiar decisões. Pode verificar o cumprimento de atividades, o uso de recursos, a entrega de serviços e o alcance de objetivos, e deve servir para ajustar o desenho ou a gestão (MOKATE, 2002).</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Definição</p><p class="t">Monitoramento</p><p>Acompanhamento sistemático e periódico da execução, para verificar se ela corresponde ao planejado e detectar a tempo obstáculos e necessidades de ajuste. Funciona como uma "bandeira vermelha" para o gestor (MOKATE, 2002).</p></div>
+</div>
+<p class="p">Monitoramento e avaliação são complementares. O monitoramento parte do pressuposto de que o plano é o caminho certo e verifica se ele está sendo seguido. A avaliação vai além: trata o plano como uma hipótese sobre como chegar aos objetivos e testa essa hipótese empiricamente (MOKATE, 2002). Sem monitoramento, a avaliação não sabe o que de fato foi executado; sem avaliação, o monitoramento só julga a execução.</p>
+<div class="box" style="border-top-color: #0E1117; margin: 8px 0 32px 0; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Exercício</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Monitoramento ou avaliação?</p></div><div style="display: flex; align-items: center; gap: 14px"><p style="color: #1E252D; font-size: 15px">Acertos: <b>{{cls.mon.acertos}}</b> de {{cls.mon.total}}</p><button class="chip" onClick="{{cls.mon.reset}}" style="">Recomeçar</button></div></div>
+<p style="color: #1E252D">Classifique cada situação. Lembre: o monitoramento confere se o plano está sendo seguido; a avaliação testa se o plano era o caminho certo.</p>
+<sc-for list="{{cls.mon.itens}}" as="q" hint-placeholder-count="4"><div style="border-top: 1px solid #DEE2E7; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 16px; color: #0E1117"><b>{{q.n}}.</b> {{q.txt}}</p><div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div><sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if></div></sc-for>
+</div>
+<h3 class="h3" id="para-que">Para que serve uma avaliação</h3>
+<p class="p">Draibe (2001) distingue dois grupos de objetivos, que costumam aparecer combinados:</p>
+<div class="g2">
+<div class="box"><p class="t">Objetivos de conhecimento</p><p>Entender a relação entre condições, meios, resultados e impactos de uma intervenção. Por isso a autora prefere falar em pesquisa de avaliação: é conhecimento novo, produzido com rigor científico.</p></div>
+<div class="box"><p class="t">Objetivos práticos (policy oriented)</p><p>Verificar eficácia e eficiência, prestar contas (accountability), detectar obstáculos e propor correções. Recomendações, porém, não saem automaticamente da pesquisa: exigem examinar e comparar alternativas.</p></div>
+</div>
+<p class="p">Antes de qualquer coisa, o avaliador precisa definir o recorte do objeto. Políticas, programas e projetos têm graus decrescentes de abrangência: a política educacional abrange o programa de merenda escolar, que por sua vez abrange um projeto de descentralização da merenda. Quanto mais abrangente e complexo o objeto, mais difícil é avaliá-lo com rigor (DRAIBE, 2001).</p>
+</section>
+
+<section id="cap2" class="wrap ch">
+<h2 class="h2">Avaliação e ciclo de políticas</h2>
+<p class="p">O ciclo de políticas públicas separa o processo em etapas: definição da agenda, formulação, tomada de decisão, implementação e avaliação. A separação é uma simplificação, mas ajuda a mostrar que cada etapa pede perguntas avaliativas diferentes (JANNUZZI, 2011a).</p>
+<p class="p">Jannuzzi (2011a) chama atenção para um duplo sentido. A avaliação como etapa do ciclo acontece depois da implementação e decide sobre a continuidade do programa (o autor sugere chamá-la de avaliação somativa). Já as atividades de monitoramento e avaliação, feitas por sistemas de indicadores e pesquisas, podem ocorrer em qualquer momento do ciclo.</p>
+<p class="p" style="font-weight: 600">Clique em cada etapa do ciclo para ver o foco avaliativo correspondente.</p>
+<div role="group" aria-label="Etapas do ciclo de políticas" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px 0">
+<sc-for list="{{etapas}}" as="e" hint-placeholder-count="5"><button class="chip" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.st}}">{{e.n}} · {{e.nome}}</button></sc-for>
+</div>
+<div class="box" style="border-top-color: #E8457D; max-width: 860px; margin-bottom: 8px">
+<p class="lab">Etapa {{et.n}}: {{et.nome}}</p>
+<p class="t">{{et.foco}}</p>
+<p><b>Pergunta central:</b> {{et.pergunta}}</p>
+<p><b>Abordagens típicas:</b> {{et.tecnicas}}</p>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 860px; margin-bottom: 8px">
+<sc-for list="{{etapas}}" as="e" hint-placeholder-count="5"><div style="{{e.barst}}"></div></sc-for>
+</div>
+<p style="margin: 0 0 24px 0; font-size: 13px; color: #5A6672">Fonte: elaborado com base na tipologia de Rossi et al. (2004), conforme apresentada por Jannuzzi (2011a, p. 265-267).</p>
+<div class="box" style="border-top-color: #80C9A0; max-width: 780px"><p class="lab">Boa prática</p><p class="t">Respeite o estágio de maturidade do programa</p><p>Não faz sentido encomendar uma avaliação de impacto se ainda há dúvidas sobre a implementação, nem uma análise de custo-efetividade se os resultados não foram comprovados. Avaliações precoces e desarticuladas produzem resultados irrelevantes ou precipitados. É o que Jannuzzi (2011a) chama de "colocar a carroça antes dos bois". Avaliar o grau de avaliabilidade do programa (objetivos claros, dados disponíveis, implementação estável) é o primeiro passo.</p></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.tipos}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap3" class="wrap ch">
+<h2 class="h2">Tipos de avaliação</h2>
+<p class="p">As avaliações podem ser classificadas de várias formas. As três mais usadas consideram o momento em que a avaliação é feita, o aspecto do programa que é avaliado e quem conduz a avaliação (COTTA, 1998; DRAIBE, 2001).</p>
+
+<h3 class="h3" id="momento">Pelo momento: ex ante e ex post</h3>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Definição</p><p class="t">Avaliação ex ante</p><p>Feita antes do início do programa, durante a preparação e a formulação. Também chamada de avaliação-diagnóstico, apoia as decisões finais de formulação com dois objetivos: produzir orientações, parâmetros e indicadores que melhorem o desenho e a estratégia de implementação; e fixar um ponto de partida para comparações futuras, a linha de base ou "tempo zero" (DRAIBE, 2001).</p><p>Para Cotta (1998), ela indica se vale ou não a pena realizar o projeto.</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Definição</p><p class="t">Avaliação ex post</p><p>Feita durante a execução ou depois da conclusão do programa. Tem duplo objetivo: verificar os graus de eficiência e eficácia com que o programa atende a seus objetivos; e avaliar sua efetividade, isto é, seus resultados, impactos e efeitos (DRAIBE, 2001).</p><p>Ajuda a decidir pela manutenção ou pela reformulação do desenho original (COTTA, 1998).</p></div>
+</div>
+<div class="box" style="border-top-color: #80C9A0; max-width: 780px; margin-bottom: 8px"><p class="lab">Atenção</p><p>Sem linha de base não há avaliação de impacto do tipo "antes e depois". Para medir o impacto nutricional da merenda escolar, por exemplo, é preciso conhecer o perfil nutricional dos alunos antes do programa (DRAIBE, 2001). Por isso a avaliação ex ante também protege as avaliações futuras.</p></div>
+
+<h3 class="h3" id="aspecto">Pelo aspecto avaliado</h3>
+<div class="g2">
+<div class="box"><p class="t">Avaliação de desenho</p><p>Julga a pertinência formal e conceitual do programa e aponta falhas no diagnóstico ou no próprio desenho da intervenção (COTTA, 1998). Inclui a análise da teoria do programa e do seu modelo lógico.</p></div>
+<div class="box"><p class="t">Avaliação de processo</p><p>De natureza qualitativa, busca identificar os fatores facilitadores e os obstáculos que, ao longo da implementação, condicionam o cumprimento das metas e objetivos. Esses fatores são as condições institucionais e sociais dos resultados (DRAIBE, 2001). Também verifica se a intervenção está sendo implementada como planejado e se atinge a população-alvo (COTTA, 1998).</p></div>
+<div class="box"><p class="t">Avaliação de resultados</p><p>Pergunta quanto e com que qualidade os objetivos foram cumpridos (DRAIBE, 2001). Indaga se houve mudança na situação-problema e busca uma relação de causalidade entre essa mudança e o programa (COTTA, 1998).</p></div>
+<div class="box"><p class="t">Avaliação de impacto</p><p>Mede as mudanças efetivas na realidade sobre a qual o programa intervém, isolando o efeito líquido do programa, e somente do programa, sobre a população-alvo (DRAIBE, 2001). Exige comparação com o que teria acontecido sem a intervenção (ver "Avaliação de impacto e grupo de controle").</p></div>
+<div class="box"><p class="t">Avaliação de eficiência</p><p>Verifica se o custo da operação se justifica pelos efeitos obtidos, por exemplo em análises de custo-benefício ou custo-efetividade. Só faz sentido depois que os resultados foram comprovados (JANNUZZI, 2011a).</p></div>
+<div class="box"><p class="t">Meta-avaliação</p><p>Avaliação de avaliações: compila e analisa criticamente estudos já produzidos sobre uma política. Jannuzzi (2016) a inclui entre as estratégias qualitativas, ao lado da compilação bibliográfica e da análise documental, como forma de contextualizar avaliações mais específicas.</p></div>
+</div>
+
+<h3 class="h3" id="quem-avalia">Por quem avalia</h3>
+<p class="p">Cotta (1998) classifica as avaliações segundo a procedência de quem as executa. Cada opção envolve ganhos e perdas:</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Quem conduz</th><th scope="col">Vantagens</th><th scope="col">Riscos</th></tr></thead>
+<tbody>
+<tr><td><b>Interna</b></td><td>A própria unidade gestora</td><td>Menos conflito e mais acesso à informação relevante</td><td>Perda de objetividade</td></tr>
+<tr><td><b>Externa</b></td><td>Profissionais sem vínculo com a instituição executora</td><td>Maior isenção</td><td>Acesso mais difícil aos dados</td></tr>
+<tr><td><b>Mista</b></td><td>Equipes internas e externas em conjunto</td><td>Combina conhecimento do programa e distanciamento</td><td>Exige coordenação entre as equipes</td></tr>
+<tr><td><b>Participativa</b></td><td>Inclui beneficiários e outros atores envolvidos</td><td>Incorpora a perspectiva de quem vive a política</td><td>Exige regras que reduzam a assimetria entre participantes (ver "Implementação, contexto, participação e uso")</td></tr>
+</tbody></table></div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: elaborado com base em Cotta (1998). As duas últimas colunas das linhas mista e participativa são síntese do grupo.</p>
+
+<h3 class="h3">Monte sua avaliação</h3>
+<p class="p">Combine o momento, o foco e quem avalia para ver o que esse desenho pede. Algumas combinações não funcionam, e o painel avisa quando isso acontece.</p>
+<div class="box" style="border-top-color: #E8457D; margin: 8px 0 32px 0; gap: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Simulador</p>
+<p style="font-size: 15px; font-weight: 600">1. Quando?</p>
+<div role="group" aria-label="Momento" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{bd.momentos}}" as="o" hint-placeholder-count="2"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.nome}}</button></sc-for></div>
+<p style="font-size: 15px; font-weight: 600">2. O que avaliar?</p>
+<div role="group" aria-label="Foco" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{bd.focos}}" as="o" hint-placeholder-count="5"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.nome}}</button></sc-for></div>
+<p style="font-size: 15px; font-weight: 600">3. Quem conduz?</p>
+<div role="group" aria-label="Quem avalia" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{bd.quem}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.nome}}</button></sc-for></div>
+<div class="fi" style="background: #F4F5F7; border-left: 6px solid #0E1117; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">{{bd.titulo}}</p>
+<p><b>O que faz:</b> {{bd.oque}}</p>
+<p><b>Momento:</b> {{bd.quando}}</p>
+<p><b>Técnicas típicas:</b> {{bd.tec}}</p>
+<p><b>Quem conduz:</b> {{bd.conduz}}. Ganho: {{bd.vant}}. Risco: {{bd.risco}}.</p>
+<sc-if value="{{bd.temAviso}}" hint-placeholder-val="{{ false }}"><p class="fi" style="background: #FBE3EC; padding: 12px 14px; color: #0E1117"><b>Atenção:</b> {{bd.aviso}}</p></sc-if>
+</div>
+</div>
+<div style="background: #0E1117; color: #EDEFF2; padding: 32px; margin: 16px 0 8px 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #E8457D">Teste rápido</p><p style="margin: 0; font-size: 24px; font-weight: 600">Que tipo de avaliação é esta?</p></div>
+<div style="display: flex; align-items: center; gap: 16px"><p style="margin: 0; font-size: 16px; color: #C7CDD4">Acertos: <b style="color: #EDEFF2">{{acertos}}</b> de {{totalQuiz}}</p><button class="chip" onClick="{{resetQuiz}}" style="border-color: #5A6672; color: #EDEFF2">Recomeçar</button></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #9AA3AE">Cenários ilustrativos, criados para este manual.</p>
+<sc-for list="{{quiz}}" as="q" hint-placeholder-count="4">
+<div style="border-top: 1px solid #2A313D; padding-top: 18px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #EDEFF2"><b style="color: #E8457D">{{q.n}}.</b> {{q.txt}}</p>
+<div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div>
+<sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.criterios}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap4" class="wrap ch">
+<h2 class="h2">Critérios: eficiência, eficácia, efetividade e equidade</h2>
+<p class="p">Desagregar os resultados em dimensões permite enxergar aspectos que um diagnóstico superficial não mostra (DULCI, 2012). Os três critérios clássicos são frequentemente confundidos, e por isso vale fixar as definições.</p>
+<div class="g3">
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Critério</p><p class="t">Eficácia</p><p>Quanto foi feito com o que se tinha. É a relação entre os instrumentos usados e os resultados alcançados, comparados às metas definidas no planejamento (DULCI, 2012).</p><p style="color: #5A6672">Pergunta: as metas foram cumpridas?</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Critério</p><p class="t">Eficiência</p><p>Relação entre custos e benefícios: a capacidade de alcançar os objetivos de forma econômica, conseguindo mais com menos (DULCI, 2012).</p><p style="color: #5A6672">Pergunta: os recursos foram bem usados?</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="lab">Critério</p><p class="t">Efetividade</p><p>Efeitos da política sobre a realidade que ela pretende alterar: o quanto o programa resolveu o problema social que o motivou (DULCI, 2012).</p><p style="color: #5A6672">Pergunta: a realidade mudou por causa do programa?</p></div>
+</div>
+<p class="p">Mokate (2002) acrescenta dois critérios que devem ser observados em todos os níveis do programa, dos insumos e atividades até o fim último: a <b>equidade</b>, que pergunta como os recursos, os produtos e os benefícios se distribuem entre os grupos, e a <b>sustentabilidade</b>, que pergunta se as fontes de recursos e a participação garantem a continuidade dos resultados. Equidade, portanto, não é um tema à parte: é um critério de avaliação como os outros.</p>
+<div class="box" style="border-top-color: #0E1117; margin: 8px 0 32px 0; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Exercício</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Qual critério está em jogo?</p></div><div style="display: flex; align-items: center; gap: 14px"><p style="color: #1E252D; font-size: 15px">Acertos: <b>{{cls.crit.acertos}}</b> de {{cls.crit.total}}</p><button class="chip" onClick="{{cls.crit.reset}}" style="">Recomeçar</button></div></div>
+<p style="color: #1E252D">Cada achado abaixo responde a um critério diferente. Clique no critério correspondente.</p>
+<sc-for list="{{cls.crit.itens}}" as="q" hint-placeholder-count="4"><div style="border-top: 1px solid #DEE2E7; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 16px; color: #0E1117"><b>{{q.n}}.</b> {{q.txt}}</p><div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div><sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if></div></sc-for>
+</div>
+
+<h3 class="h3">Resultados, impactos e efeitos</h3>
+<p class="p">Draibe (2001) observa que, em português, a palavra "resultado" é usada de forma pouco precisa. Em sentido amplo, ela abrange três coisas diferentes, cada uma medida por indicadores próprios:</p>
+<div class="g3">
+<div class="box"><p class="t">Resultados (sentido estrito) ou desempenho</p><p>Os produtos do programa, previstos em suas metas: quantidade de serviços entregues, cobertura da população-alvo, nível de focalização.</p></div>
+<div class="box"><p class="t">Impactos</p><p>As mudanças efetivas na realidade sobre a qual o programa intervém e que são provocadas por ele.</p></div>
+<div class="box"><p class="t">Efeitos</p><p>Outros impactos, esperados ou não, sobre o meio social e institucional: nos agentes que implementam, na comunidade e nas instituições envolvidas.</p></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th scope="col">Programa</th><th scope="col">Resultados (desempenho)</th><th scope="col">Impactos</th><th scope="col">Efeitos</th></tr></thead>
+<tbody>
+<tr><td><b>Vacinação antipólio</b></td><td>% de cumprimento das metas; número de vacinas aplicadas; cobertura da população-alvo</td><td>Variação da incidência de poliomielite</td><td>Mais informação em saúde na população; satisfação dos pais</td></tr>
+<tr><td><b>Merenda escolar</b></td><td>% de alunos que recebem a merenda; valores calóricos e proteicos; refeições por dia</td><td>Melhora do perfil nutricional dos alunos</td><td>Melhora do desempenho escolar</td></tr>
+</tbody></table></div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: adaptado de Draibe (2001, p. 20).</p>
+<p class="p">Cotta (1998) usa uma distinção parecida: <b>efeito</b> é a mudança na clientela atendida, objeto da avaliação de resultados; <b>impacto</b> é a mudança que alcança a população e o meio em que ela vive. Na maior parte das vezes, lamenta Draibe, as avaliações ficam só no primeiro nível, o do desempenho.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.indicadores}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap5" class="wrap ch">
+<h2 class="h2">Modelo lógico</h2>
+<p class="p">Toda política carrega uma teoria sobre como produzir mudança. O modelo lógico (ou marco conceitual) torna essa teoria explícita: indica os resultados esperados e as relações de causa e efeito supostas entre eles. Para Mokate (2002), especificá-lo é o primeiro desafio para que a avaliação deixe de ser vista como um "monstro" e passe a ser uma aliada da gestão. Sem ele, não há como saber o que avaliar.</p>
+<h3 class="h3">A hierarquia de objetivos</h3>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="t">Fim</p><p>O objetivo maior para o qual a iniciativa contribui: como ela ajuda a resolver um problema ou atender a uma necessidade.</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="t">Propósito</p><p>O resultado direto do uso dos componentes: o encontro da oferta do programa com uma demanda efetiva da população-alvo.</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="t">Componentes</p><p>As obras, serviços, informações ou capacitações oferecidos pelo programa.</p></div>
+<div class="box"><p class="t">Atividades</p><p>As ações e tarefas necessárias para gerar os componentes.</p></div>
+</div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: Mokate (2002), com base na literatura de marco lógico.</p>
+<p class="p">Cada seta entre esses níveis é uma hipótese causal. Se as atividades acontecem e os componentes são entregues, mas o propósito não é alcançado, a avaliação mostra que o problema está na teoria do programa, e não na execução.</p>
+<div class="box" style="border-top-color: #3A95AD; margin: 8px 0 32px 0; gap: 14px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Exercício</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Monte a cadeia de um programa de permanência estudantil</p>
+<p>Clique nos cartões na ordem em que a cadeia se constrói, do mais concreto ao mais amplo: primeiro as atividades, por último o fim.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #5A6672">Cartões</p>
+<sc-for list="{{cad.pool}}" as="c" hint-placeholder-count="4"><button class="chip fi" onClick="{{c.pick}}" style="font-weight: 400; line-height: 1.45; text-align: left; background: #FFFFFF; border-color: #C9D0D8">{{c.txt}}</button></sc-for>
+<sc-if value="{{cad.completo}}" hint-placeholder-val="{{ false }}"><p class="fi" style="background: #E5F3EA; padding: 12px 14px; color: #0E1117"><b>Cadeia completa.</b> Cada passo de baixo para cima é uma hipótese: se as bolsas são pagas, os estudantes as usam; se as usam, permanecem; se permanecem, a desigualdade diminui. A avaliação testa cada um desses elos.</p></sc-if>
+<sc-if value="{{cad.temErro}}" hint-placeholder-val="{{ false }}"><p class="fi" style="background: #FBE3EC; padding: 12px 14px; color: #0E1117">{{cad.erro}}</p></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #5A6672">Sua cadeia (do fim às atividades)</p>
+<sc-for list="{{cad.niveis}}" as="n" hint-placeholder-count="4"><div style="{{n.st}}"><p style="font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #5A6672">{{n.nivel}}</p><p>{{n.txt}}</p></div></sc-for>
+<button class="chip" onClick="{{cad.reset}}" style="align-self: flex-start; margin-top: 8px">Recomeçar</button>
+</div>
+</div>
+</div>
+<h3 class="h3">Os quatro desafios de Mokate</h3>
+<ol style="margin: 0 0 16px 0; padding-left: 22px; max-width: 780px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.65">
+<li>Especificar o marco conceitual, deixando claros os resultados esperados e as relações causais supostas.</li>
+<li>Superar a distância entre o "quantitativo" e o "qualitativo" na definição dos objetivos e na avaliação.</li>
+<li>Identificar e pactuar indicadores relevantes, considerando as diferentes perspectivas e interesses envolvidos.</li>
+<li>Organizar os fluxos de informação gerados pela avaliação e criar incentivos para que ela seja usada.</li>
+</ol>
+</section>
+
+<section id="cap6" class="wrap ch">
+<h2 class="h2">Indicadores</h2>
+<p class="p">Um indicador social traduz em termos operacionais uma dimensão social de interesse, definida a partir de escolhas teóricas ou políticas feitas antes (JANNUZZI, 2005). A primeira lição é que o indicador apenas indica: ele não substitui o conceito que lhe deu origem (JANNUZZI, 2002). Uma taxa de pobreza por renda, por exemplo, é só uma aproximação do conceito de pobreza.</p>
+<h3 class="h3">Tipos de indicador ao longo do programa</h3>
+<div class="g2">
+<div class="box" style="border-top-color: #C9D0D8"><p class="t">Insumo</p><p>Medem os recursos alocados: humanos, financeiros, equipamentos. Ex.: gasto por beneficiário, número de profissionais.</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="t">Processo (ou fluxo)</p><p>Medem o esforço operacional de transformar recursos em produtos. Ex.: atendimentos realizados, prazos cumpridos.</p></div>
+<div class="box" style="border-top-color: #E8457D"><p class="t">Resultado</p><p>Medem o cumprimento das metas, ligados à eficácia. Ex.: cobertura do público-alvo.</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="t">Impacto</p><p>Medem os efeitos mais amplos sobre a realidade social, ligados à efetividade. Ex.: redução de uma taxa de incidência.</p></div>
+</div>
+<div class="box" style="border-top-color: #0E1117; margin: 8px 0 32px 0; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Exercício</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Que tipo de indicador é este?</p></div><div style="display: flex; align-items: center; gap: 14px"><p style="color: #1E252D; font-size: 15px">Acertos: <b>{{cls.ind.acertos}}</b> de {{cls.ind.total}}</p><button class="chip" onClick="{{cls.ind.reset}}" style="">Recomeçar</button></div></div>
+<p style="color: #1E252D">Classifique cada indicador segundo a etapa do programa que ele mede.</p>
+<sc-for list="{{cls.ind.itens}}" as="q" hint-placeholder-count="4"><div style="border-top: 1px solid #DEE2E7; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 16px; color: #0E1117"><b>{{q.n}}.</b> {{q.txt}}</p><div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div><sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if></div></sc-for>
+</div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: elaborado com base em Jannuzzi (2005).</p>
+<h3 class="h3" id="propriedades">As 12 propriedades desejáveis</h3>
+<p class="p">Jannuzzi (2005) lista propriedades que ajudam a escolher indicadores. Raramente um indicador tem todas: a escolha é sempre um equilíbrio. Um indicador muito válido pode ser caro demais para ser atualizado com frequência, por exemplo.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col" style="width: 210px">Propriedade</th><th scope="col">O que significa</th></tr></thead>
+<tbody>
+<tr><td><b>Relevância</b></td><td>Responde a uma demanda da agenda social e política do momento.</td></tr>
+<tr><td><b>Validade</b></td><td>Está o mais próximo possível do conceito que pretende medir. Em um programa contra a fome, indicadores antropométricos têm mais validade do que a renda.</td></tr>
+<tr><td><b>Confiabilidade</b></td><td>A qualidade dos dados permite confiar na medida. Registros policiais, por exemplo, subestimam a violência.</td></tr>
+<tr><td><b>Cobertura</b></td><td>Representa bem o território ou a população em análise.</td></tr>
+<tr><td><b>Sensibilidade</b></td><td>Reage às ações do programa, permitindo perceber mudanças rapidamente.</td></tr>
+<tr><td><b>Especificidade</b></td><td>Reage às mudanças relacionadas ao programa, e não a outros fatores.</td></tr>
+<tr><td><b>Transparência metodológica</b></td><td>A forma de construção é clara, com escolhas justificadas e explícitas.</td></tr>
+<tr><td><b>Comunicabilidade</b></td><td>Pode ser entendido por gestores, imprensa e população.</td></tr>
+<tr><td><b>Periodicidade</b></td><td>Pode ser atualizado com a regularidade necessária.</td></tr>
+<tr><td><b>Factibilidade</b></td><td>Pode ser obtido a um custo razoável.</td></tr>
+<tr><td><b>Desagregabilidade</b></td><td>Pode ser calculado para grupos sociais e territórios específicos. É essencial para avaliar equidade.</td></tr>
+<tr><td><b>Historicidade</b></td><td>Tem série histórica comparável, permitindo analisar tendências.</td></tr>
+</tbody></table></div>
+<div class="box" style="border-top-color: #80C9A0; margin: 8px 0 32px 0; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Teste o seu indicador</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Quais propriedades o indicador que você escolheu tem?</p>
+<p>Pense em um indicador da sua avaliação e marque as propriedades que ele atende. O objetivo não é chegar a 12, e sim saber quais faltam e se outro indicador pode compensá-las.</p>
+<div class="bar" role="progressbar" aria-label="Propriedades atendidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pr.pct}}"><div style="width: {{pr.pct}}%"></div></div>
+<p style="font-size: 15px; font-weight: 600">{{pr.feitos}} de 12 propriedades · {{pr.msg}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 24px">
+<sc-for list="{{pr.itens}}" as="it" hint-placeholder-count="12"><label class="ck"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}"><span style="{{it.st}}">{{it.txt}}</span></label></sc-for>
+</div>
+<sc-if value="{{pr.temFalta}}" hint-placeholder-val="{{ false }}"><p class="fi" style="font-size: 14.5px; color: #3A434D"><b>Ainda faltam:</b> {{pr.faltam}}.</p></sc-if>
+<button class="chip" onClick="{{pr.reset}}" style="align-self: flex-start">Limpar</button>
+</div>
+<div class="g2">
+<div class="box" style="border-top-color: #80C9A0"><p class="lab">Atenção</p><p class="t">Índices sintéticos não substituem sistemas de indicadores</p><p>Índices que juntam várias dimensões em um único número são fáceis de comunicar, mas escondem o que está acontecendo em cada dimensão. Jannuzzi (2002) critica a "mitificação" de índices como o IDH no planejamento: para orientar políticas, um sistema de indicadores analisados em conjunto costuma ser mais útil do que uma síntese.</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="lab">Boa prática</p><p class="t">Sempre com um parâmetro de comparação</p><p>Um número sozinho diz pouco. Compare com a meta, com a série histórica, com outros territórios ou com outros grupos. Esses parâmetros podem ser "benchmarks" reais, isto é, unidades comparáveis com bom desempenho (JANNUZZI, 2005).</p></div>
+</div>
+<h3 class="h3">Onde buscar dados</h3>
+<p class="p">Jannuzzi (2016) lembra que o Brasil tem um sistema estatístico abrangente: Censo Demográfico, PNAD Contínua, Munic e Estadic, do IBGE; e registros administrativos como RAIS e Caged, os Censos do Inep, os sistemas do Ministério da Saúde e o Cadastro Único. Essas fontes permitem construir séries históricas e comparações regionais a baixo custo. O limite é que nem sempre têm a especificidade necessária para responder às perguntas do gestor, e aí entram as pesquisas de campo.</p>
+</section>
+
+<section id="cap7" class="wrap ch">
+<h2 class="h2">Monitoramento</h2>
+<p class="p">Jannuzzi (2011b) separa dois tipos de monitoramento, que devem conviver:</p>
+<div class="g2">
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Definição</p><p class="t">Monitoramento gerencial</p><p>Acompanha metas e prazos das ações. Produz as informações de que o gestor precisa para decidir no dia a dia.</p></div>
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Definição</p><p class="t">Monitoramento analítico</p><p>Análise sistemática de indicadores ao longo de toda a cadeia do programa (gastos, atividades, entregas e resultados), comparando-os no tempo, entre territórios e entre tipos de unidade, segundo os critérios de equidade, eficácia, eficiência e efetividade.</p></div>
+</div>
+<p class="p">O monitoramento analítico responde a perguntas como: o programa chega da mesma forma aos municípios mais pobres e aos mais ricos? E aos que têm mais ou menos capacidade de gestão? É uma forma barata de identificar problemas a tempo, sem esperar por uma grande pesquisa de avaliação. Jannuzzi (2011a) critica justamente o hábito de gastar muito em pesquisas amostrais nacionais e esquecer de estruturar painéis de indicadores que, mesmo com limitações, chegam no tempo certo.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.quali}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap8" class="wrap ch">
+<h2 class="h2">Técnicas qualitativas</h2>
+<p class="p">Não existe padrão-ouro de método para avaliação. Se existe, ele é a triangulação de metodologias, de sujeitos e de avaliadores (JANNUZZI, 2016). As técnicas se distribuem num contínuo, das menos estruturadas, voltadas a problemas complexos e pouco conhecidos, às mais estruturadas, voltadas a problemas já bem definidos.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0; margin: 16px 0 8px 0; background: #FFFFFF; border: 1px solid #D5DAE0">
+<div style="padding: 16px; border-top: 6px solid #E8457D"><p style="margin: 0; font-size: 16px; font-weight: 600">Observação</p></div>
+<div style="padding: 16px; border-top: 6px solid #E8457D"><p style="margin: 0; font-size: 16px; font-weight: 600">Entrevista</p></div>
+<div style="padding: 16px; border-top: 6px solid #E8457D"><p style="margin: 0; font-size: 16px; font-weight: 600">Grupo focal</p></div>
+<div style="padding: 16px; border-top: 6px solid #3A95AD"><p style="margin: 0; font-size: 16px; font-weight: 600">Pesquisa amostral</p></div>
+<div style="padding: 16px; border-top: 6px solid #3A95AD"><p style="margin: 0; font-size: 16px; font-weight: 600">Quase-experimento</p></div>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; line-height: 1.5; color: #5A6672; margin-bottom: 28px">
+<span>Menos estruturadas · lógica indutiva · exploração e descrição · menos casos, mais profundidade</span>
+<span>Mais estruturadas · lógica hipotético-dedutiva · dimensionamento e causalidade</span>
+</div>
+<p style="margin: -16px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: adaptado de Jannuzzi (2016, p. 75).</p>
+<div class="g2">
+<div class="box"><p class="t">Compilação bibliográfica, meta-avaliação e análise documental</p><p>Usa estudos, teses, relatórios e documentos já produzidos para contextualizar a política e orientar avaliações mais específicas (JANNUZZI, 2016).</p></div>
+<div class="box"><p class="t">Oficinas com especialistas, técnicos e gestores</p><p>Reuniões de trabalho, em geral com discussões em subgrupos, para construir diagnósticos participativos, identificar problemas de implementação ou buscar soluções. Dependem de mapear bem os atores e de boa moderação (JANNUZZI, 2016).</p></div>
+<div class="box" style="border-top-color: #E8457D"><p class="t">Grupos focais</p><p>Grupos de discussão de até dez pessoas, conduzidos por um moderador com apoio de técnicos, por no máximo três horas. Os participantes devem ter interesses e perfil socioeconômico semelhantes, para que se sintam à vontade. Juntar beneficiários e técnicos, ou técnicos e gestores, pode tirar a discussão do roteiro. O número de grupos depende de quantos perfis de participantes se quer cobrir (JANNUZZI, 2016).</p></div>
+<div class="box" style="border-top-color: #E8457D"><p class="t">Entrevistas individuais</p><p>Indicadas quando o tema exige sensibilidade, confidencialidade ou profundidade, como trajetórias de vida ou relações familiares. Seguem um roteiro: mais objetivo nas semiestruturadas, mais aberto nas entrevistas em profundidade. Devem ser gravadas com consentimento (JANNUZZI, 2016).</p></div>
+<div class="box"><p class="t">Observação estruturada</p><p>Usa um roteiro de itens para observar o comportamento dos usuários ou a qualidade dos serviços e equipamentos. Para não virar fiscalização, deve investigar as razões das falhas encontradas, combinando-se com entrevistas e grupos focais (JANNUZZI, 2016).</p></div>
+<div class="box"><p class="t">Etnografia</p><p>Exige a vivência do avaliador no contexto do programa, registrando o cotidiano de quem vive seus efeitos. É indicada para avaliar programas com povos indígenas, quilombolas, assentados ou população em situação de rua, em que roteiros muito presos ao desenho do programa não captam a realidade (JANNUZZI, 2016).</p></div>
+</div>
+<h3 class="h3">Qual técnica usar?</h3>
+<div class="box" style="border-top-color: #E8457D; margin: 8px 0 32px 0; gap: 14px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Escolha uma situação</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">O que você precisa descobrir?</p>
+<div role="group" aria-label="Situações" style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{tq.ops}}" as="o" hint-placeholder-count="6"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.q}}</button></sc-for></div>
+<sc-if value="{{tq.tem}}" hint-placeholder-val="{{ false }}"><div class="fi" style="background: #F4F5F7; border-left: 6px solid #E8457D; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px"><p style="font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #5A6672">Técnica indicada</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">{{tq.tec}}</p><p>{{tq.por}}</p></div></sc-if>
+<sc-if value="{{tq.vazio}}" hint-placeholder-val="{{ true }}"><p style="color: #5A6672; font-size: 15px">Clique em uma situação para ver a técnica indicada.</p></sc-if>
+</div>
+<div class="g2">
+<div class="box" style="border-top-color: #80C9A0"><p class="lab">Cuidados com roteiros</p><ul><li>Não transferir ao entrevistado a pergunta avaliativa: "os objetivos do programa estão sendo atingidos?" é pergunta para o relatório, não para o roteiro.</li><li>Não fazer perguntas que gerem desconforto ou induzam respostas a partir das anteriores.</li><li>Interpretar as falas à luz do contexto: percepções sobre programas públicos podem ser afetadas pela conjuntura política.</li><li>Em pesquisa qualitativa, a diversidade da amostra importa mais que o tamanho.</li></ul><p style="font-size: 13px; color: #5A6672">Fonte: Jannuzzi (2016).</p></div>
+<div class="box" id="etica" style="border-top-color: #80C9A0"><p class="lab">Ética e rigor</p><ul><li>Obter consentimento livre dos participantes e preservar a confidencialidade e a identidade de quem fala.</li><li>Não usar observação não informada ou avaliadores disfarçados de usuários em serviços públicos.</li><li>Organizar o material (o corpus) de forma estruturada, com termos e categorias codificados, para que a análise seja replicável e não fique no "ensaísmo".</li></ul><p style="font-size: 13px; color: #5A6672">Fonte: Jannuzzi (2016).</p></div>
+</div>
+<p class="p">Batista e Domingos (2017) resumem por que a abordagem qualitativa importa na avaliação: ela reconstrói a política a partir da perspectiva dos atores, identifica impactos diferentes para grupos diferentes, analisa dimensões que não são diretamente quantificáveis e explica por que, em algumas situações, a política atinge seus objetivos e, em outras, não.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.quanti}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap9" class="wrap ch">
+<h2 class="h2">Técnicas quantitativas e amostragem</h2>
+<p class="p">As estratégias quantitativas dimensionam resultados e impactos e caracterizam o público-alvo. Incluem a análise de pesquisas do sistema estatístico e de registros administrativos, os levantamentos de campo com questionários e os desenhos quase-experimentais (JANNUZZI, 2016).</p>
+<h3 class="h3">Tipos de amostra</h3>
+<p class="p">Amostragem é o processo de selecionar, por critério aleatório ou intencional, as unidades que serão pesquisadas. Reduz custo e tempo e permite equipes mais qualificadas e mais supervisionadas (JANNUZZI, 2016).</p>
+<div class="g3">
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Definição</p><p class="t">Probabilística</p><p>Sorteio que permite generalizar os resultados para o universo, com margem de precisão conhecida. É como uma foto 3x4 que reproduz, em escala menor, a imagem de um pôster.</p></div>
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Definição</p><p class="t">Intencional</p><p>Seleção de sujeitos típicos ou arquétipos que espelhem a diversidade do universo. É como um mosaico de recortes do pôster. Típica de pesquisas qualitativas, mas útil também quando faltam recursos.</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="lab">Definição</p><p class="t">Por cotas</p><p>Tenta emular a amostra probabilística controlando o perfil dos entrevistados (sexo, idade, escolaridade) para que se aproxime do perfil da população. Não é, de fato, probabilística.</p></div>
+</div>
+<div class="box" style="border-top-color: #0E1117; margin: 8px 0 32px 0; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Exercício</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Que amostra combina com cada objetivo?</p></div><div style="display: flex; align-items: center; gap: 14px"><p style="color: #1E252D; font-size: 15px">Acertos: <b>{{cls.amo.acertos}}</b> de {{cls.amo.total}}</p><button class="chip" onClick="{{cls.amo.reset}}" style="">Recomeçar</button></div></div>
+<p style="color: #1E252D">Escolha o tipo de amostra mais adequado para cada situação.</p>
+<sc-for list="{{cls.amo.itens}}" as="q" hint-placeholder-count="4"><div style="border-top: 1px solid #DEE2E7; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 16px; color: #0E1117"><b>{{q.n}}.</b> {{q.txt}}</p><div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div><sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if></div></sc-for>
+</div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: Jannuzzi (2016, p. 92-93).</p>
+<h3 class="h3" id="tamanho-amostra">Tamanho da amostra</h3>
+<p class="p">Na amostra aleatória simples, o tamanho necessário cresce com o tamanho do universo, com a desigualdade da variável de interesse, com a precisão desejada e com o nível de confiança. Quando a população é muito grande e o objetivo é estimar uma proporção com 95% de confiança, o tamanho máximo depende só da margem de erro: n = 1/e² (JANNUZZI, 2016).</p>
+<div class="tw" style="max-width: 640px"><table>
+<thead><tr><th scope="col">Margem de erro (e)</th><th scope="col">Tamanho da amostra (n)</th></tr></thead>
+<tbody>
+<tr><td>± 1 ponto percentual</td><td>10.000</td></tr>
+<tr><td>± 2 pontos percentuais</td><td>2.500</td></tr>
+<tr><td>± 3 pontos percentuais</td><td>1.111</td></tr>
+<tr><td>± 5 pontos percentuais</td><td>400</td></tr>
+</tbody></table></div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: Jannuzzi (2016, p. 94).</p>
+<div class="box" style="border-top-color: #3A95AD; max-width: 860px; margin-bottom: 24px; gap: 14px">
+<p class="lab">Calculadora</p>
+<p class="t">Quantas pessoas preciso entrevistar?</p>
+<label for="calc-margem" style="font-size: 15.5px; font-weight: 600">Margem de erro desejada: ± {{e}} pontos percentuais</label>
+<input id="calc-margem" type="range" min="1" max="10" step="1" value="{{e}}" onChange="{{setE}}" style="width: 100%; accent-color: #C62E66; min-height: 32px; cursor: pointer">
+<label for="calc-grupos" style="font-size: 15.5px; font-weight: 600">Grupos que serão analisados separadamente: {{g}}</label>
+<input id="calc-grupos" type="range" min="1" max="8" step="1" value="{{g}}" onChange="{{setG}}" style="width: 100%; accent-color: #3A95AD; min-height: 32px; cursor: pointer">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin-top: 6px">
+<div style="border-top: 1px solid #D5DAE0; padding-top: 12px"><p style="margin: 0; font-size: 13px; color: #5A6672">Por grupo</p><p style="margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; color: #246C80">{{nGrupo}}</p></div>
+<div style="border-top: 1px solid #D5DAE0; padding-top: 12px"><p style="margin: 0; font-size: 13px; color: #5A6672">Total aproximado</p><p style="margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; color: #C62E66">{{nTotal}}</p></div>
+</div>
+<p style="font-size: 13.5px; color: #5A6672">Estimativa com n = 1/e², para amostra aleatória simples, população grande, proporção e 95% de confiança (JANNUZZI, 2016). Para ter a mesma precisão em cada grupo, cada um precisa da amostra completa. Amostras estratificadas ou em estágios pedem cálculo específico.</p>
+</div>
+<div class="box" style="border-top-color: #80C9A0; max-width: 780px"><p class="lab">Atenção</p><p>Quando se quer resultados para vários grupos (por raça, renda ou região, por exemplo), cada grupo precisa ter casos suficientes. Nesses casos, e em territórios amplos, usam-se amostras estratificadas ou em múltiplos estágios, como na PNAD. Elas são mais baratas, mas menos precisas que uma amostra simples do mesmo tamanho, e o intervalo de confiança precisa ser corrigido pelo efeito do desenho amostral (JANNUZZI, 2016).</p></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.impacto}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap10" class="wrap ch">
+<h2 class="h2">Avaliação de impacto e grupo de controle</h2>
+<p class="p">Uma avaliação de impacto quer saber qual a contribuição real do programa, separada de tudo o mais que aconteceu no período. Para isso, é preciso estimar o que teria acontecido com os beneficiários se o programa não existisse. Essa situação nunca é observada diretamente: é o <b>contrafactual</b> (BATISTA; DOMINGOS, 2017).</p>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="lab">Definição</p><p class="t">Contrafactual</p><p>A situação em que os participantes estariam sem a intervenção. O impacto é a diferença entre o resultado observado e esse resultado hipotético (BATISTA; DOMINGOS, 2017).</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Definição</p><p class="t">Grupo de controle (ou de comparação)</p><p>Grupo que não recebe o programa, ou recebe um tratamento alternativo, e serve de referência para estimar as diferenças. Para que a comparação seja válida, os dois grupos devem ser semelhantes nos fatores observáveis e nos não observáveis (COTTA, 1998; DRAIBE, 2001).</p></div>
+</div>
+<h3 class="h3">Dois falsos contrafactuais</h3>
+<div class="g2">
+<div class="box"><p class="t">Comparar antes e depois</p><p>Atribui ao programa qualquer mudança no período, inclusive as causadas pela conjuntura ou por outras políticas.</p></div>
+<div class="box"><p class="t">Comparar quem participou com quem não participou</p><p>Ignora o viés de seleção: quem entra no programa costuma ser diferente de quem não entra (mais motivado, mais pobre, mais informado), e essa diferença contamina o resultado.</p></div>
+</div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: Batista e Domingos (2017).</p>
+<h3 class="h3">Desenhos de avaliação</h3>
+<div class="tw"><table>
+<thead><tr><th scope="col">Desenho</th><th scope="col">Como funciona</th><th scope="col">Quando usar e limites</th></tr></thead>
+<tbody>
+<tr><td><b>Experimental</b></td><td>Os participantes são sorteados entre grupo de tratamento e grupo de controle. A aleatorização distribui ao acaso os fatores que não se controlam.</td><td>É o desenho mais forte para estabelecer causalidade (COTTA, 1998). Mas nem sempre é ético ou possível: suspender a merenda de um grupo para compará-lo, por exemplo, não é aceitável (DRAIBE, 2001).</td></tr>
+<tr><td><b>Pareamento (matching, PSM)</b></td><td>Para cada participante, busca-se um não participante com características observáveis semelhantes. O escore de propensão resume essas características na probabilidade de participar.</td><td>Controla só o que é observável. Se a participação depende de algo que não está nos dados, o resultado continua enviesado (BATISTA; DOMINGOS, 2017).</td></tr>
+<tr><td><b>Diferença em diferenças</b></td><td>Compara a variação antes e depois no grupo tratado com a variação no grupo de comparação.</td><td>Elimina diferenças fixas entre os grupos, mas supõe que, sem o programa, os dois evoluiriam da mesma forma (BATISTA; DOMINGOS, 2017).</td></tr>
+<tr><td><b>Regressão descontínua</b></td><td>Aproveita um critério de corte (renda, nota, idade): quem está logo acima e logo abaixo do corte é muito parecido, e só um lado recebe o programa.</td><td>Exige um corte bem definido e cumprido. O efeito estimado vale para quem está perto do corte (BATISTA; DOMINGOS, 2017).</td></tr>
+<tr><td><b>Séries temporais</b></td><td>Observa a mesma unidade várias vezes antes e depois da intervenção, que serve de controle para si mesma.</td><td>Ajuda a separar mudanças causadas pelo programa de flutuações e tendências anteriores (COTTA, 1998).</td></tr>
+<tr><td><b>Não experimental</b></td><td>Sem grupo de comparação, ou só com comparação antes e depois.</td><td>Mais simples e barato, mas não consegue separar o efeito do programa de outros fatores (COTTA, 1998; DRAIBE, 2001).</td></tr>
+</tbody></table></div>
+<h3 class="h3">Simulador: por que o contrafactual importa</h3>
+<p class="p">Ajuste o resultado médio (por exemplo, a taxa de conclusão de curso, em %) de quem participou do programa e de um grupo de comparação, antes e depois. Veja como cada comparação estima um efeito diferente.</p>
+<div class="box" style="border-top-color: #E8457D; margin: 8px 0 32px 0; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="d-ta" style="font-size: 15px; font-weight: 600; color: #C62E66">Participantes, antes: {{dd.ta}}%</label>
+<input id="d-ta" type="range" min="0" max="100" value="{{dd.ta}}" onChange="{{dd.setTa}}" style="width: 100%; accent-color: #C62E66; min-height: 32px; cursor: pointer">
+<label for="d-td" style="font-size: 15px; font-weight: 600; color: #C62E66">Participantes, depois: {{dd.td}}%</label>
+<input id="d-td" type="range" min="0" max="100" value="{{dd.td}}" onChange="{{dd.setTd}}" style="width: 100%; accent-color: #C62E66; min-height: 32px; cursor: pointer">
+<label for="d-ca" style="font-size: 15px; font-weight: 600; color: #246C80">Comparação, antes: {{dd.ca}}%</label>
+<input id="d-ca" type="range" min="0" max="100" value="{{dd.ca}}" onChange="{{dd.setCa}}" style="width: 100%; accent-color: #3A95AD; min-height: 32px; cursor: pointer">
+<label for="d-cd" style="font-size: 15px; font-weight: 600; color: #246C80">Comparação, depois: {{dd.cd}}%</label>
+<input id="d-cd" type="range" min="0" max="100" value="{{dd.cd}}" onChange="{{dd.setCd}}" style="width: 100%; accent-color: #3A95AD; min-height: 32px; cursor: pointer">
+<button class="chip" onClick="{{dd.reset}}" style="align-self: flex-start">Voltar ao exemplo</button>
+</div>
+<svg viewBox="0 0 520 280" role="img" aria-label="Gráfico: participantes e grupo de comparação, antes e depois" style="width: 100%; height: auto; background: #FFFFFF">
+<line x1="60" y1="240" x2="480" y2="240" stroke="#C9D0D8" stroke-width="1.5"></line>
+<line x1="60" y1="40" x2="60" y2="240" stroke="#C9D0D8" stroke-width="1.5"></line>
+<text x="54" y="244" text-anchor="end" font-size="15" fill="#5A6672">0</text><text x="54" y="44" text-anchor="end" font-size="15" fill="#5A6672">100</text><text x="54" y="144" text-anchor="end" font-size="15" fill="#5A6672">50</text>
+<text x="130" y="262" text-anchor="middle" font-size="15" fill="#3A434D">Antes</text><text x="400" y="262" text-anchor="middle" font-size="15" fill="#3A434D">Depois</text>
+<line x1="130" y1="{{dd.yCa}}" x2="400" y2="{{dd.yCd}}" stroke="#3A95AD" stroke-width="3.5" style="transition: all .3s ease"></line>
+<line x1="130" y1="{{dd.yTa}}" x2="400" y2="{{dd.yCf}}" stroke="#E8457D" stroke-width="2.5" stroke-dasharray="7 6" opacity=".75"></line>
+<line x1="130" y1="{{dd.yTa}}" x2="400" y2="{{dd.yTd}}" stroke="#E8457D" stroke-width="3.5"></line>
+<circle cx="130" cy="{{dd.yCa}}" r="6" fill="#3A95AD"></circle><circle cx="400" cy="{{dd.yCd}}" r="6" fill="#3A95AD"></circle>
+<circle cx="130" cy="{{dd.yTa}}" r="6" fill="#E8457D"></circle><circle cx="400" cy="{{dd.yTd}}" r="6" fill="#E8457D"></circle>
+<circle cx="400" cy="{{dd.yCf}}" r="5" fill="#FFFFFF" stroke="#E8457D" stroke-width="2"></circle>
+<line x1="430" y1="{{dd.yCf}}" x2="430" y2="{{dd.yTd}}" stroke="#0E1117" stroke-width="2"></line>
+<text x="438" y="{{dd.yMid}}" font-size="15" font-weight="600" fill="#0E1117">{{dd.didS}}</text>
+<text x="70" y="24" font-size="15" fill="#C62E66">━ participantes</text><text x="210" y="24" font-size="15" fill="#246C80">━ comparação</text><text x="335" y="24" font-size="15" fill="#C62E66">┅ contrafactual estimado</text>
+</svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<div style="border-top: 1px solid #D5DAE0; padding-top: 12px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; color: #5A6672">Antes e depois (só participantes)</p><p style="font-size: 32px; font-weight: 700; line-height: 1.1; color: #5A6672">{{dd.adS}}</p><p style="font-size: 14px; color: #5A6672">Falso contrafactual: atribui ao programa toda a mudança do período.</p></div>
+<div style="border-top: 1px solid #D5DAE0; padding-top: 12px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; color: #5A6672">Participantes × comparação (só depois)</p><p style="font-size: 32px; font-weight: 700; line-height: 1.1; color: #5A6672">{{dd.cpS}}</p><p style="font-size: 14px; color: #5A6672">Falso contrafactual: ignora que os grupos já eram diferentes antes.</p></div>
+<div style="border-top: 3px solid #0E1117; padding-top: 12px; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; color: #0E1117; font-weight: 600">Diferença em diferenças</p><p style="font-size: 32px; font-weight: 700; line-height: 1.1; color: #C62E66">{{dd.didS}}</p><p style="font-size: 14px; color: #3A434D">Variação dos participantes menos a variação da comparação. Vale se os dois grupos evoluiriam igual sem o programa.</p></div>
+</div>
+<p style="font-size: 13.5px; color: #5A6672">Exemplo numérico ilustrativo, elaborado pelo grupo com base em Batista e Domingos (2017). Valores em pontos percentuais (p.p.).</p>
+</div>
+<h3 class="h3">Ameaças à validade interna</h3>
+<p class="p">Cotta (1998), com base em Posavac e Carey, agrupa em três categorias os fatores que podem levar a atribuir ao programa mudanças que não foram causadas por ele:</p>
+<div class="g3">
+<div class="box"><p class="t">Processos alheios à intervenção</p><ul><li>Mudanças endógenas, que aconteceriam de qualquer forma</li><li>Tendências sociais ou organizacionais de longo prazo</li><li>Eventos de curto prazo que interferem</li><li>Maturação do público-alvo com a idade</li></ul></div>
+<div class="box"><p class="t">Processos ligados aos participantes</p><ul><li>Seleção não controlada: voluntários diferem da população típica</li><li>Mortalidade ("des-seleção"): quem abandona o programa é diferente de quem fica</li><li>Regressão à média: desempenhos extremos tendem a voltar ao normal</li></ul></div>
+<div class="box"><p class="t">Efeitos do próprio desenho</p><ul><li>Dificuldade de estimar a magnitude dos efeitos</li><li>Falhas de confiabilidade e validade das medidas</li><li>Efeito teste: o comportamento muda por ser medido</li><li>Efeito instrumentação: mudanças nos instrumentos ao longo do tempo</li></ul></div>
+</div>
+<div class="box" style="border-top-color: #80C9A0; max-width: 780px"><p class="lab">Atenção</p><p class="t">Experimento não é sinônimo de qualidade</p><p>Jannuzzi (2011a) critica o mito de que desenhos experimentais e quase-experimentais são sempre os mais legítimos. Eles enfrentam problemas éticos (quem fica de fora?), operacionais (como evitar a evasão dos participantes?) e metodológicos (o indicador mede mesmo a dimensão impactada?). São uma opção entre outras, que depende da pergunta e do estágio do programa.</p></div>
+</section>
+
+<section id="cap11" class="wrap ch">
+<h2 class="h2">Métodos mistos</h2>
+<p class="p">A busca pelo contrafactual fez a maior parte das avaliações de impacto ser exclusivamente quantitativa. Mas as técnicas quantitativas estimam o efeito médio sem explicar como ele acontece. Para fazer políticas melhores, é preciso saber quanto mudou e por que mudou (BATISTA; DOMINGOS, 2017).</p>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="lab">O que se ganha ao combinar métodos</p><ul><li>Mais validade e credibilidade, quando métodos diferentes convergem</li><li>Resultados mais completos, com várias dimensões e perspectivas</li><li>Descoberta de fatores inesperados</li><li>Mais diversidade de pontos de vista</li></ul><p style="font-size: 13px; color: #5A6672">Fonte: Greene et al. (2001 apud BATISTA; DOMINGOS, 2017).</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="lab">Duas formas de combinar</p><p><b>Coordenada:</b> os métodos se encontram no fim do estudo, e um conjunto de evidências ilustra, explica ou refina o outro. Um método predomina.</p><p><b>Integrada:</b> os métodos interagem durante todo o estudo, da elaboração dos instrumentos e da amostra à coleta e à interpretação.</p><p style="font-size: 13px; color: #5A6672">Fonte: Caracelli e Greene (1997 apud BATISTA; DOMINGOS, 2017).</p></div>
+</div>
+<h3 class="h3">Um desenho sequencial possível</h3>
+<ol style="list-style: none; margin: 8px 0 24px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<li class="box"><p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1; color: #C62E66">1</p><p class="t">Quantitativo</p><p>Indicadores e desenho quase-experimental identificam quanto o programa muda e para quais grupos os resultados são piores.</p></li>
+<li class="box"><p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1; color: #246C80">2</p><p class="t">Qualitativo</p><p>Entrevistas e grupos focais com esses grupos explicam por que isso acontece.</p></li>
+<li class="box"><p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1; color: #276B4D">3</p><p class="t">Retorno</p><p>Os achados qualitativos ajustam os indicadores e as hipóteses da rodada seguinte.</p></li>
+</ol>
+<p class="p">Esse é um exemplo de combinação em que a etapa quantitativa vem primeiro. A ordem pode ser invertida: a etapa qualitativa também pode vir antes, para mapear o contexto e formular os questionários (BATISTA; DOMINGOS, 2017).</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.contexto}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap12" class="wrap ch">
+<h2 class="h2">Implementação, contexto, participação e uso</h2>
+<h3 class="h3" style="margin-top: 8px">Avaliar a implementação</h3>
+<p class="p">Políticas e programas têm vida: nascem, crescem, se transformam e às vezes morrem. São feitos e vividos por pessoas com valores e interesses diferentes, num campo de conflitos. Por isso, a avaliação de processo deve olhar também para as estratégias de implementação: a dimensão temporal (estratégias incrementais ou de choque), os atores estratégicos que apoiam ou resistem e as redes de parceiros e grupos de interesse (DRAIBE, 2001).</p>
+<p class="p">Draibe (2001) propõe analisar a "anatomia" da implementação em subprocessos, com perguntas próprias:</p>
+<div class="tw"><table>
+<thead><tr><th scope="col" style="width: 260px">Sistema ou subprocesso</th><th scope="col">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td><b>Gerencial e decisório</b></td><td>Como é a estrutura hierárquica, o grau de centralização e a autonomia das partes? Quem conduz o processo tem liderança e legitimidade?</td></tr>
+<tr><td><b>Divulgação e informação</b></td><td>Objetivos, regras e prazos chegaram aos executores e ao público, com clareza e a tempo?</td></tr>
+<tr><td><b>Seleção</b></td><td>Que critérios foram usados para escolher os agentes e os beneficiários?</td></tr>
+<tr><td><b>Capacitação</b></td><td>Agentes e beneficiários foram preparados para o que o programa exige?</td></tr>
+<tr><td><b>Logísticos e operacionais</b></td><td>Financiamento, gasto e recursos materiais estiveram disponíveis quando necessários?</td></tr>
+<tr><td><b>Monitoramento e avaliação internos</b></td><td>O próprio programa acompanha e corrige sua execução?</td></tr>
+</tbody></table></div>
+<p style="margin: -12px 0 24px 0; font-size: 13px; color: #5A6672">Fonte: elaborado com base em Draibe (2001, p. 31-32).</p>
+
+<h3 class="h3" id="contexto-avaliador">O contexto de quem avalia</h3>
+<p class="p">O sucesso de uma avaliação depende tanto do contexto político quanto da qualidade técnica. Dulci (2012), com base em Chelimsky, aponta três pressões sobre as unidades de avaliação no governo: a disputa entre Executivo e Legislativo, o clima burocrático da agência (mais corporativo ou mais transparente) e a cultura profissional dominante, que pode entrar em conflito com a cultura de avaliação. O tipo de órgão que avalia influencia o que se escolhe medir.</p>
+<p class="p">Dulci (2012) também destaca a importância da memória institucional: sem um sistema de acumulação de informações, a troca de gestores desperdiça conhecimento. E lembra a estratégia de parametrização, publicização e precificação: traduzir demandas e soluções em custos e indicadores fortalece a área social na disputa por orçamento.</p>
+<p class="p">Vaitsman e Paes-Sousa (2011), a partir da experiência da SAGI no Ministério do Desenvolvimento Social, ligam a avaliação à profissionalização da gestão pública. Para que funcione, ela depende de cooperação e confiança entre quem avalia e quem gere os programas, além de decisão política, recursos e equipes qualificadas.</p>
+
+<h3 class="h3">Participação</h3>
+<p class="p">Coelho (2011) propõe avaliar processos participativos, como conselhos de políticas, em quatro aspectos:</p>
+<div class="g2">
+<div class="box" style="border-top-color: #E8457D"><p class="t">Inclusão</p><p>Quem participa? Grupos marginalizados e menos organizados estão representados?</p></div>
+<div class="box" style="border-top-color: #3A95AD"><p class="t">Dinâmicas de participação e deliberação</p><p>Como as discussões acontecem e como as decisões são tomadas?</p></div>
+<div class="box" style="border-top-color: #80C9A0"><p class="t">Conexões</p><p>Que redes o fórum tem com outros atores sociais, políticos e institucionais?</p></div>
+<div class="box"><p class="t">Conteúdo</p><p>O que se debate e o que se propõe?</p></div>
+</div>
+<div class="box" style="border-top-color: #3A95AD; margin: 8px 0 32px 0; gap: 14px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C62E66">Autoavaliação</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #0E1117">Como está a participação no seu processo avaliativo?</p>
+<p>Para cada dimensão, marque em que ponto sua avaliação está.</p>
+<sc-for list="{{pa.itens}}" as="d" hint-placeholder-count="4"><div style="border-top: 1px solid #DEE2E7; padding-top: 12px; display: flex; flex-direction: column; gap: 8px"><p><b>{{d.nome}}.</b> {{d.q}}</p><div role="group" aria-label="{{d.nome}}" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{d.ops}}" as="o" hint-placeholder-count="3"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div></div></sc-for>
+<sc-if value="{{pa.tem}}" hint-placeholder-val="{{ false }}"><p class="fi" style="background: #F4F5F7; border-left: 6px solid #3A95AD; padding: 12px 16px; color: #0E1117">{{pa.msg}}</p></sc-if>
+</div>
+<p class="p">Na pesquisa com os conselhos de saúde de São Paulo, nenhum fator sozinho explicava a diversidade de participantes. Ela dependia da presença simultânea de gestores comprometidos, de associativismo e de procedimentos de escolha inclusivos (COELHO, 2011). Programas como o P1+2, do Semiárido, também mostram a força de desenhar e avaliar com a população como principal ator, partindo das experiências de cada comunidade (GNADLINGER; SILVA; BRITO, 2007).</p>
+
+<h3 class="h3" id="uso-resultados">Uso dos resultados</h3>
+<p class="p">Uma avaliação só cumpre seu papel se afeta decisões (MOKATE, 2002). Isso exige comunicar os resultados em linguagem acessível, ligar cada recomendação a um achado, comparar alternativas (DRAIBE, 2001) e acompanhar se as recomendações foram adotadas. A disseminação também serve para outros contextos e para a formulação de novas políticas (DULCI, 2012).</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.equidade}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="cap13" style="background: #0E1117; color: #EDEFF2">
+<div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 class="h2" style="color: #EDEFF2">Avaliações mais equitativas</h2>
+<p class="p" style="color: #C7CDD4">Equidade não aparece sozinha nos dados: é preciso perguntar por ela desde o desenho da avaliação. Para além de quanto uma política custa, a avaliação deve perguntar se ela alcança quem deveria alcançar, em que condições, quem fica de fora e por quê. E, olhando para frente, se precisa ser focalizada em grupos específicos.</p>
+
+<h3 class="h3" style="color: #EDEFF2">Por que começar pela história</h3>
+<p class="p" style="color: #C7CDD4">Desigualdades de acesso a serviços públicos não são acidentes. No Brasil, o próprio Estado usou seu aparato para segregar a população negra, e esse histórico, mais tarde conceituado como racismo estrutural (ALMEIDA, 2019), continua se refletindo em quem chega e quem não chega às políticas. Uma avaliação que ignora essa história trata como neutro o que foi construído. Se o Estado financiou a exclusão, cabe a ele a responsabilidade de integrar.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 0; margin: 16px 0 32px 0; border-top: 1px solid #2A313D">
+<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; background: #E8457D; margin-bottom: 6px"></div><p style="margin: 0; font-size: 28px; font-weight: 700">1890</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C7CDD4">O Código Penal criminaliza a vadiagem e a capoeira e pune práticas usadas para perseguir religiões de matriz africana (BRASIL, 1890b).</p></div>
+<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; background: #E8457D; margin-bottom: 6px"></div><p style="margin: 0; font-size: 28px; font-weight: 700">1890</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C7CDD4">O Decreto nº 528 condiciona à autorização do Congresso a entrada de imigrantes da Ásia e da África (BRASIL, 1890a).</p></div>
+<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; background: #5A6672; margin-bottom: 6px"></div><p style="margin: 0; font-size: 28px; font-weight: 700">1941</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C7CDD4">A vadiagem segue como contravenção no art. 59 da Lei das Contravenções Penais (BRASIL, 1941).</p></div>
+<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; background: #80C9A0; margin-bottom: 6px"></div><p style="margin: 0; font-size: 28px; font-weight: 700">2012</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C7CDD4">A Lei de Cotas reserva vagas nas instituições federais de ensino (BRASIL, 2012).</p></div>
+<div style="padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 8px"><div style="height: 8px; background: #80C9A0; margin-bottom: 6px"></div><p style="margin: 0; font-size: 28px; font-weight: 700">2025</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C7CDD4">A Lei nº 15.142 reserva 30% das vagas em concursos federais a pessoas pretas, pardas, indígenas e quilombolas (BRASIL, 2025).</p></div>
+</div>
+<p class="p" style="color: #C7CDD4">Nogueira (2007) ajuda a entender a forma brasileira do preconceito: aqui ele é sobretudo "de marca", recai sobre a aparência e principalmente a cor da pele, ao contrário do preconceito "de origem", mais associado aos Estados Unidos. Isso tem consequência prática para a avaliação: a raça/cor autodeclarada é a variável que capta essa marca, e precisa estar nos dados.</p>
+
+<h3 class="h3" style="color: #EDEFF2">Conceitos-chave</h3>
+<div class="g2">
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #E8457D"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Conceito</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Racismo estrutural</p><p style="color: #C7CDD4">O racismo não como ato isolado, mas como parte do funcionamento normal das instituições e da sociedade (ALMEIDA, 2019). Para a avaliação, significa que uma regra aparentemente neutra pode produzir resultados desiguais.</p></div>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #3A95AD"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Conceito</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Interseccionalidade e matriz de opressão</p><p style="color: #C7CDD4">Ferramenta analítica e metodológica para dar visibilidade a grupos subalternizados. Akotirene (2019) fala em uma matriz de opressão que produz diferenças e insiste que interseccionalidade não é soma de identidades: ser mulher, negra e nordestina é ocupar uma posição em que essas opressões se cruzam e se reforçam.</p></div>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #80C9A0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Conceito</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Acessibilidade</p><p style="color: #C7CDD4">Vem da saúde. Para Donabedian, é a capacidade dos serviços de responder às necessidades da população, considerando o que facilita ou dificulta seu uso. Para Starfield, é o que permite que as pessoas cheguem aos serviços (FIGUEIREDO; SHIMIZU; RAMALHO, 2020).</p></div>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #EDEFF2"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Conceito</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Barreiras de acesso</p><p style="color: #C7CDD4">Tudo o que se interpõe entre a população e os serviços: barreiras geográficas, econômicas, organizacionais e socioculturais ou simbólicas (FIGUEIREDO; SHIMIZU; RAMALHO, 2020; LANDINI; GONZÁLEZ COWES; D'AMORE, 2014). As simbólicas quase nunca aparecem em dados administrativos.</p></div>
+</div>
+
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #E8457D; margin: 8px 0 32px 0; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #E8457D">Exercício</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Que barreira de acesso é esta?</p></div><div style="display: flex; align-items: center; gap: 14px"><p style="color: #C7CDD4; font-size: 15px">Acertos: <b>{{cls.bar.acertos}}</b> de {{cls.bar.total}}</p><button class="chip" onClick="{{cls.bar.reset}}" style="border-color: #5A6672; color: #EDEFF2">Recomeçar</button></div></div>
+<p style="color: #C7CDD4">Classifique cada situação em uma das quatro barreiras.</p>
+<sc-for list="{{cls.bar.itens}}" as="q" hint-placeholder-count="4"><div style="border-top: 1px solid #2A313D; padding-top: 14px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 16px; color: #EDEFF2"><b>{{q.n}}.</b> {{q.txt}}</p><div role="group" aria-label="Alternativas" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{q.ops}}" as="o" hint-placeholder-count="4"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.label}}</button></sc-for></div><sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}"><p class="fi" style="{{q.fbst}}"><b>{{q.verdict}}</b> {{q.exp}}</p></sc-if></div></sc-for>
+</div>
+
+<h3 class="h3" style="color: #EDEFF2">Como aplicar na avaliação</h3>
+<ol style="margin: 8px 0 32px 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0 40px">
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">1</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Parta da história do grupo e do território.</b> Descreva como a desigualdade foi construída antes de medi-la. Isso orienta quais grupos e recortes importam.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">2</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Inclua a equidade no modelo lógico.</b> Defina resultados esperados de equidade em cada nível, como propõe Mokate (2002), e não só ao final.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">3</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Defina os cruzamentos antes da coleta.</b> Raça, renda, gênero, território (Norte e Nordeste em relação a Sul e Sudeste; urbano e rural), idade e presença de filhos. Analise os grupos que nascem dos cruzamentos, e não cada variável isolada.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">4</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Escolha indicadores desagregáveis e o denominador certo.</b> Compare a presença de cada grupo entre os beneficiários com sua presença entre os elegíveis, e não na população geral.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">5</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Planeje a amostra para cada grupo.</b> Garanta casos suficientes em cada cruzamento que será analisado (ver "Técnicas quantitativas e amostragem").</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">6</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Ouça quem ficou de fora.</b> Elegíveis que não acessaram, quem desistiu e quem enfrenta dificuldades. Grupos focais devem ser homogêneos por perfil, e contextos específicos podem pedir etnografia.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">7</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Procure as quatro barreiras.</b> Geográfica, econômica, organizacional e simbólica, combinando dados administrativos e escuta.</span></li>
+<li style="display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #2A313D"><span style="font-size: 26px; font-weight: 700; color: #E8457D; line-height: 1.1; min-width: 30px">8</span><span style="font-size: 16px; line-height: 1.6; color: #C7CDD4"><b style="color: #EDEFF2; font-weight: 600">Devolva e redesenhe.</b> Leve os achados aos grupos ouvidos e transforme-os em critérios de focalização, prioridade e ajuste da política.</span></li>
+</ol>
+
+<h3 class="h3" style="color: #EDEFF2">Experimente</h3>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #3A95AD; margin: 8px 0 32px 0; gap: 18px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #E8457D">Calculadora de grupos</p>
+<p style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Quantos grupos nascem dos cruzamentos, e quanto custa analisá-los?</p>
+<p style="color: #C7CDD4">Cada combinação de categorias é um grupo próprio: mulheres negras de renda baixa na zona rural não são a soma de "mulheres", "negras", "pobres" e "rurais". Para comparar esses grupos, cada um precisa de casos suficientes na amostra.</p>
+
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #EDEFF2">1. Que variáveis a avaliação vai cruzar?</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{cz.vars}}" as="o" hint-placeholder-count="7"><div style="{{o.cardSt}}">
+<button class="zc" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="border: 0; background: transparent; padding: 0; min-height: 0"><span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 15.5px; font-weight: 600; color: #EDEFF2">{{o.nome}}</span><span style="{{o.sw}}"><span style="{{o.knob}}"></span></span></span><span style="font-size: 13px; line-height: 1.45; color: #9AA3AE">{{o.cats}}</span></button>
+<sc-if value="{{o.temOpts}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Nível de detalhe" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px"><sc-for list="{{o.opts}}" as="p" hint-placeholder-count="2"><button class="zo" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.st}}">{{p.rot}}</button></sc-for></div></sc-if>
+</div></sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="cz-e" style="margin: 0; font-size: 15px; font-weight: 600; color: #EDEFF2">2. Precisão em cada grupo: ± {{cz.e}} p.p.</label><input id="cz-e" type="range" min="3" max="10" step="1" value="{{cz.e}}" onChange="{{cz.setE}}" style="width: 100%; accent-color: #3A95AD; min-height: 32px; cursor: pointer"><span style="font-size: 13px; color: #9AA3AE">Margem de erro de cada grupo, com 95% de confiança</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="cz-o" style="margin: 0; font-size: 15px; font-weight: 600; color: #EDEFF2">3. Entrevistas que cabem no orçamento: {{cz.orcS}}</label><input id="cz-o" type="range" min="500" max="30000" step="500" value="{{cz.orc}}" onChange="{{cz.setOrc}}" style="width: 100%; accent-color: #E8457D; min-height: 32px; cursor: pointer"><span style="font-size: 13px; color: #9AA3AE">Total de questionários que a equipe consegue aplicar</span></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 0; border-top: 1px solid #2A313D; border-bottom: 1px solid #2A313D">
+<div style="padding: 16px 16px 16px 0"><p style="font-size: 13px; color: #9AA3AE">Grupos analíticos</p><p style="font-size: 40px; font-weight: 700; line-height: 1.1; color: #EDEFF2">{{cz.grupos}}</p><p style="font-size: 13px; color: #9AA3AE">{{cz.conta}}</p></div>
+<div style="padding: 16px 16px 16px 0"><p style="font-size: 13px; color: #9AA3AE">Entrevistas por grupo</p><p style="font-size: 40px; font-weight: 700; line-height: 1.1; color: #3A95AD">{{cz.nG}}</p><p style="font-size: 13px; color: #9AA3AE">n = 1/e² (JANNUZZI, 2016)</p></div>
+<div style="padding: 16px 16px 16px 0"><p style="font-size: 13px; color: #9AA3AE">Amostra total necessária</p><p style="font-size: 40px; font-weight: 700; line-height: 1.1; color: #E8457D">{{cz.total}}</p><p style="font-size: 13px; color: #9AA3AE">{{cz.vezes}}</p></div>
+<div style="padding: 16px 16px 16px 0"><p style="font-size: 13px; color: #9AA3AE">Grupos focais homogêneos</p><p style="font-size: 40px; font-weight: 700; line-height: 1.1; color: #80C9A0">{{cz.grupos}}</p><p style="font-size: 13px; color: #9AA3AE">um por perfil, até {{cz.pessoas}} pessoas no total</p></div>
+</div>
+
+<div class="fi" style="{{cz.vst}}">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: {{cz.vcor}}">{{cz.vtit}}</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #EDEFF2">{{cz.vtxt}}</p>
+<div style="height: 8px; background: #2A313D; margin-top: 4px"><div style="{{cz.barSt}}"></div></div>
+<p style="margin: 0; font-size: 13px; color: #9AA3AE">Orçamento cobre {{cz.cobre}}% da amostra necessária</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #EDEFF2">Os grupos que a avaliação vai comparar</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px">
+<sc-for list="{{cz.celulas}}" as="c" hint-placeholder-count="6"><div class="cell" style="{{c.st}}">{{c.txt}}</div></sc-for>
+</div>
+<sc-if value="{{cz.temMais}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #9AA3AE">… e mais {{cz.mais}} grupos.</p></sc-if>
+</div>
+<sc-if value="{{cz.alerta}}" hint-placeholder-val="{{ false }}"><p class="fi" style="margin: 0; background: #3A1F2A; padding: 12px 14px; font-size: 15px; line-height: 1.6; color: #EDEFF2"><b>Muitos cruzamentos.</b> Com tantos grupos, alguns terão poucos casos na população, e a coleta fica cara. Priorize os cruzamentos que a história do grupo e do território indicam como decisivos, e use sobreamostragem nos grupos menores.</p></sc-if>
+<p style="color: #9AA3AE; font-size: 13.5px">Estimativa para amostra aleatória simples dentro de cada grupo. Amostras estratificadas ou em estágios pedem cálculos próprios. As categorias de raça/cor seguem o IBGE; as demais são simplificações para o exemplo.</p>
+</div>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #80C9A0; margin: 8px 0 32px 0; gap: 14px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #E8457D">Calculadora</p>
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Razão de representação</p>
+<p style="color: #C7CDD4">Informe a participação de um grupo entre os elegíveis e entre os beneficiários da política.</p>
+<label for="rr-e" style="font-size: 15px; font-weight: 600; color: #EDEFF2">Participação do grupo entre os elegíveis: {{rr.pe}}%</label>
+<input id="rr-e" type="range" min="1" max="100" value="{{rr.pe}}" onChange="{{rr.setPe}}" style="width: 100%; accent-color: #80C9A0; min-height: 32px; cursor: pointer">
+<label for="rr-b" style="font-size: 15px; font-weight: 600; color: #EDEFF2">Participação do grupo entre os beneficiários: {{rr.pb}}%</label>
+<input id="rr-b" type="range" min="0" max="100" value="{{rr.pb}}" onChange="{{rr.setPb}}" style="width: 100%; accent-color: #E8457D; min-height: 32px; cursor: pointer">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 110px; font-size: 13px; color: #9AA3AE">Elegíveis</span><div style="flex: 1; height: 14px; background: #2A313D"><div style="height: 100%; width: {{rr.pe}}%; background: #80C9A0; transition: width .3s ease"></div></div></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 110px; font-size: 13px; color: #9AA3AE">Beneficiários</span><div style="flex: 1; height: 14px; background: #2A313D"><div style="height: 100%; width: {{rr.pb}}%; background: #E8457D; transition: width .3s ease"></div></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; border-top: 1px solid #2A313D; padding-top: 12px">
+<p style="font-size: 44px; font-weight: 700; line-height: 1.1; color: #EDEFF2">{{rr.razao}}</p>
+<p style="font-size: 16px; color: {{rr.cor}}; font-weight: 600">{{rr.leitura}}</p>
+</div>
+</div>
+<div class="g2">
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #3A95AD"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Indicador sugerido</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Razão de representação</p><p style="color: #C7CDD4">Participação do grupo entre os beneficiários dividida pela participação do mesmo grupo entre os elegíveis. Valor igual a 1 indica que o grupo é atendido na proporção em que tem direito; abaixo de 1, sub-representação; acima de 1, sobrerrepresentação.</p><p style="color: #9AA3AE; font-size: 13px">Proposta do grupo, a ser aplicada a acesso, permanência e conclusão.</p></div>
+<div class="box" style="background: #161B23; border-color: #2A313D; border-top-color: #E8457D"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA3AE">Checklist de equidade</p><p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: #EDEFF2">Minha avaliação responde a estas perguntas?</p>
+<div class="bar" style="background: #2A313D" role="progressbar" aria-label="Progresso do checklist de equidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{eqPct}}"><div style="width: {{eqPct}}%"></div></div>
+<p style="color: #9AA3AE; font-size: 13.5px">{{eqFeitos}} de {{eqTotal}} marcadas</p>
+<sc-for list="{{equidade}}" as="it" hint-placeholder-count="6"><label class="ck" style="color: #C7CDD4"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}"><span style="{{it.st}}">{{it.txt}}</span></label></sc-for>
+</div>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.roteiro}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="roteiro" class="wrap ch" style="border-top: 0">
+<h2 class="h2">Roteiro para desenhar uma avaliação</h2>
+<p class="p">Um resumo das seções anteriores em forma de checklist. Marque cada item à medida que desenha sua avaliação. As marcações ficam só na sua tela e não são salvas.</p>
+<div style="background: #FFFFFF; border: 1px solid #D5DAE0; padding: 24px; margin: 8px 0 16px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px">
+<svg viewBox="0 0 300 180" role="img" aria-label="Medidor do roteiro: {{rPct}}% concluído" style="width: 300px; max-width: 100%; height: auto; flex: none">
+<path d="M 40 150 A 110 110 0 0 1 260 150" fill="none" stroke="#E4E8EC" stroke-width="22"></path>
+<path d="M 40 150 A 110 110 0 0 1 95 54.7" fill="none" stroke="#F7C6D7" stroke-width="22"></path>
+<path d="M 95 54.7 A 110 110 0 0 1 205 54.7" fill="none" stroke="#C4E3EB" stroke-width="22"></path>
+<path d="M 205 54.7 A 110 110 0 0 1 260 150" fill="none" stroke="#CDEBD9" stroke-width="22"></path>
+<path d="M 40 150 A 110 110 0 0 1 260 150" fill="none" stroke="{{gz.cor}}" stroke-width="22" pathLength="100" stroke-dasharray="{{gz.dash}}" style="transition: stroke-dasharray .6s ease, stroke .4s ease"></path>
+<text x="40" y="172" text-anchor="middle" font-size="12" fill="#5A6672">0</text><text x="150" y="22" text-anchor="middle" font-size="12" fill="#5A6672">50</text><text x="260" y="172" text-anchor="middle" font-size="12" fill="#5A6672">100</text>
+<g style="transform: rotate({{gz.ang}}deg); transform-origin: 150px 150px; transition: transform .8s cubic-bezier(.34,1.4,.64,1)">
+<polygon points="146,150 154,150 150,58" fill="#0E1117"></polygon>
+</g>
+<circle cx="150" cy="150" r="11" fill="#0E1117"></circle><circle cx="150" cy="150" r="4" fill="#E8457D"></circle>
+</svg>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #5A6672">Medidor da sua avaliação</p>
+<p style="margin: 0; font-size: 48px; font-weight: 700; line-height: 1; color: {{gz.corTxt}}">{{rPct}}%</p>
+<p style="margin: 0; font-size: 20px; font-weight: 600">{{gz.status}}</p>
+<p style="margin: 0; font-size: 15px; color: #3A434D">{{rFeitos}} de {{rTotal}} itens concluídos · {{gz.dica}}</p>
+<sc-if value="{{rCompleto}}" hint-placeholder-val="{{ false }}"><p class="fi" style="margin: 0; font-size: 15.5px; color: #276B4D; font-weight: 600">Roteiro completo: sua avaliação está pronta para ir a campo.</p></sc-if>
+<button class="chip" onClick="{{limparRoteiro}}" style="align-self: flex-start">Limpar checklist</button>
+</div>
+</div>
+<div class="g2">
+<sc-for list="{{blocos}}" as="b" hint-placeholder-count="6">
+<div class="box" style="{{b.st}}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><p class="t">{{b.t}}</p><p style="font-size: 14px; color: #5A6672; white-space: nowrap">{{b.done}}/{{b.n}}</p></div>
+<div style="height: 6px; background: #E4E8EC"><div style="{{b.barst}}"></div></div>
+<sc-for list="{{b.itens}}" as="it" hint-placeholder-count="3"><div style="display: flex; flex-direction: column"><label class="ck"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}"><span style="{{it.st}}">{{it.txt}}</span></label><button class="lk" onClick="{{it.ir}}">Clique para entender {{it.link}} →</button></div></sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.referencias}}" hint-placeholder-val="{{ false }}">
+<div class="tab fi">
+<section id="referencias" style="background: #FFFFFF; padding: 72px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 14px">
+<p class="num">Referências</p>
+<h2 class="h2" style="font-size: 34px; margin-bottom: 12px">Bibliografia</h2>
+<p class="ref">AKOTIRENE, Carla. <b>Interseccionalidade</b>. São Paulo: Sueli Carneiro; Pólen, 2019. (Feminismos Plurais).</p>
+<p class="ref">ALMEIDA, Silvio Luiz de. <b>Racismo estrutural</b>. São Paulo: Sueli Carneiro; Pólen, 2019. (Feminismos Plurais).</p>
+<p class="ref">BATISTA, Mariana; DOMINGOS, Amanda. Mais que boas intenções: técnicas quantitativas e qualitativas na avaliação de impacto de políticas públicas. <b>Revista Brasileira de Ciências Sociais</b>, São Paulo, v. 32, n. 94, e329414, jun. 2017.</p>
+<p class="ref">BRASIL. Decreto nº 528, de 28 de junho de 1890. Regularisa o serviço da introducção e localisação de immigrantes na Republica dos Estados Unidos do Brazil. Rio de Janeiro, 1890a.</p>
+<p class="ref">BRASIL. Decreto nº 847, de 11 de outubro de 1890. Promulga o Codigo Penal. Rio de Janeiro, 1890b.</p>
+<p class="ref">BRASIL. Decreto-Lei nº 3.688, de 3 de outubro de 1941. Lei das Contravenções Penais. <b>Diário Oficial da União</b>, Rio de Janeiro, 1941.</p>
+<p class="ref">BRASIL. Lei nº 12.711, de 29 de agosto de 2012. Dispõe sobre o ingresso nas universidades federais e nas instituições federais de ensino técnico de nível médio e dá outras providências. <b>Diário Oficial da União</b>, Brasília, DF, 30 ago. 2012.</p>
+<p class="ref">BRASIL. Lei nº 15.142, de 3 de junho de 2025. Reserva às pessoas pretas e pardas, indígenas e quilombolas o percentual de 30% das vagas oferecidas nos concursos públicos [...]. <b>Diário Oficial da União</b>, Brasília, DF, 4 jun. 2025.</p>
+<p class="ref">COELHO, Vera Schattan P. Uma metodologia para a análise comparativa de processos participativos: pluralidade, deliberação, redes e política de saúde. In: PIRES, Roberto Rocha C. (org.). <b>Efetividade das instituições participativas no Brasil</b>: estratégias de avaliação. Brasília: Ipea, 2011. cap. 19.</p>
+<p class="ref">COTTA, Tereza Cristina. Metodologias de avaliação de programas e projetos sociais: análise de resultados e de impacto. <b>Revista do Serviço Público</b>, Brasília, v. 49, n. 2, p. 103-124, abr./jun. 1998.</p>
+<p class="ref">DRAIBE, Sônia Miriam. Avaliação de implementação: esboço de uma metodologia de trabalho em políticas públicas. In: BARREIRA, Maria Cecília Roxo Nobre; CARVALHO, Maria do Carmo Brant de (org.). <b>Tendências e perspectivas na avaliação de políticas e programas sociais</b>. São Paulo: IEE/PUC-SP, 2001.</p>
+<p class="ref">DULCI, Otavio Soares. Avaliação de programas sociais: desafios e potenciais na construção de um sistema de informações. <b>Cadernos de Estudos Desenvolvimento Social em Debate</b>, Brasília, n. 13, 2012.</p>
+<p class="ref">FIGUEIREDO, Daniela Cristina Moreira Marculino de; SHIMIZU, Helena Eri; RAMALHO, Walter Massa. A acessibilidade da atenção básica no Brasil na avaliação dos usuários. <b>Cadernos Saúde Coletiva</b>, Rio de Janeiro, v. 28, n. 2, p. 288-301, 2020.</p>
+<p class="ref">GNADLINGER, Johann; SILVA, Aderaldo de Souza; BRITO, Luiza Teixeira de Lima. P1+2: Programa Uma Terra e Duas Águas para um Semi-Árido sustentável. In: BRITO, Luiza Teixeira de Lima; MOURA, Magna Soelma Beserra de; GAMA, Gislene Feitosa Brito (ed.). <b>Potencialidades da água de chuva no Semi-Árido brasileiro</b>. Petrolina: Embrapa Semi-Árido, 2007.</p>
+<p class="ref">JANNUZZI, Paulo de Martino. Considerações sobre o uso, mau uso e abuso dos indicadores sociais na formulação e avaliação de políticas públicas municipais. <b>Revista de Administração Pública</b>, Rio de Janeiro, v. 36, n. 1, p. 51-72, jan./fev. 2002.</p>
+<p class="ref">JANNUZZI, Paulo de Martino. Indicadores para diagnóstico, monitoramento e avaliação de programas sociais no Brasil. <b>Revista do Serviço Público</b>, Brasília, v. 56, n. 2, p. 137-160, abr./jun. 2005.</p>
+<p class="ref">JANNUZZI, Paulo de Martino. Avaliação de programas sociais no Brasil: repensando práticas e metodologias das pesquisas avaliativas. <b>Planejamento e Políticas Públicas</b>, Brasília, n. 36, p. 251-275, jan./jul. 2011a.</p>
+<p class="ref">JANNUZZI, Paulo de Martino. Monitoramento analítico como ferramenta para aprimoramento da gestão de programas sociais. <b>Revista Brasileira de Monitoramento e Avaliação</b>, Brasília, n. 1, p. 36-65, jan./jun. 2011b.</p>
+<p class="ref">JANNUZZI, Paulo de Martino. Métodos da pesquisa social aplicados à avaliação de programas: uma introdução. In: JANNUZZI, Paulo de Martino. <b>Monitoramento e avaliação de programas sociais</b>: uma introdução aos conceitos e técnicas. Campinas: Alínea, 2016. cap. 3.</p>
+<p class="ref">LANDINI, Fernando; GONZÁLEZ COWES, Valeria Laura; D'AMORE, Eliana Patricia. Hacia un marco conceptual para repensar la accesibilidad cultural. <b>Cadernos de Saúde Pública</b>, Rio de Janeiro, v. 30, n. 2, p. 231-244, fev. 2014.</p>
+<p class="ref">MOKATE, Karen Marie. Convirtiendo el "monstruo" en aliado: la evaluación como herramienta de la gerencia social. <b>Revista do Serviço Público</b>, Brasília, v. 53, n. 1, p. 89-134, jan./mar. 2002.</p>
+<p class="ref">NOGUEIRA, Oracy. Preconceito racial de marca e preconceito racial de origem: sugestão de um quadro de referência para a interpretação do material sobre relações raciais no Brasil. <b>Tempo Social</b>, São Paulo, v. 19, n. 1, p. 287-308, 2007.</p>
+<p class="ref">VAITSMAN, Jeni; PAES-SOUSA, Rômulo. Avaliação de programas e profissionalização da gestão pública. <b>Revista Brasileira de Monitoramento e Avaliação</b>, Brasília, n. 1, p. 18-35, jan./jun. 2011.</p>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{pn.show}}" hint-placeholder-val="{{ true }}">
+<nav class="wrap" aria-label="Navegar entre seções" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; padding-top: 48px; padding-bottom: 72px">
+<button class="pn" onClick="{{pn.goPrev}}"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #5A6672">← Anterior</span><span style="font-size: 18px; font-weight: 600; color: #0E1117">{{pn.prev}}</span></button>
+<sc-if value="{{pn.hasNext}}" hint-placeholder-val="{{ true }}"><button class="pn" onClick="{{pn.goNext}}" style="text-align: right; align-items: flex-end"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #5A6672">Próxima →</span><span style="font-size: 18px; font-weight: 600; color: #0E1117">{{pn.next}}</span></button></sc-if>
+</nav>
+</sc-if>
+</main>
+
+<footer style="background: #0E1117; color: #9AA3AE; padding: 32px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; line-height: 1.5">
+<p style="margin: 0">APP III · Meta-avaliação do Fies · EACH-USP · 2026</p>
+<p style="margin: 0">Site organizado com apoio de IA (Claude, Anthropic) e revisado pelo grupo.</p>
+<p style="margin: 0; flex-basis: 100%; border-top: 1px solid #2A313D; padding-top: 12px; font-size: 13px; color: #7D8792">© 2026 Grupo APP III · EACH-USP. Todos os direitos reservados.</p>
+</div>
+</footer>
+
+</div>
+</template>
+<noscript><p style="font-family: Arial, sans-serif; padding: 32px">Este site precisa de JavaScript para funcionar.</p></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
